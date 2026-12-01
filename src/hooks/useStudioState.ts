@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useReducer } from 'react';
+import { useCallback, useReducer, useState } from 'react';
 import { STUDIOS } from '@/data/studios';
 import { nextPhoto } from '@/lib/studios/photos';
+import { DEFAULT_FILTERS, matches, type Filters, type GuestFilter, type LocationFilter } from '@/lib/studios/filter';
 
 export interface StudioState {
   index: number;
@@ -39,12 +40,28 @@ export function pathFor(index: number): string {
 
 export function useStudioState(initialIndex: number) {
   const [state, dispatch] = useReducer(reducer, { index: initialIndex, photo: 0, playing: false, videoError: false });
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const select = useCallback((index: number) => {
     dispatch({ type: 'select', index });
     window.history.replaceState(window.history.state, '', pathFor(index));
   }, []);
+
+  /** Apply filters; if the selected set no longer matches, jump to the first match (if any). */
+  const applyFilters = (next: Filters) => {
+    setFilters(next);
+    if (matches(STUDIOS[state.index], next)) return;
+    const first = STUDIOS.findIndex((s) => matches(s, next));
+    if (first >= 0) select(first);
+  };
+  const matched = STUDIOS.map((s) => matches(s, filters));
+
   return {
     ...state,
+    filters,
+    matched,
+    setLocation: (location: LocationFilter) => applyFilters({ ...filters, location }),
+    setGuests: (guests: GuestFilter) => applyFilters({ ...filters, guests }),
+    resetFilters: () => setFilters(DEFAULT_FILTERS),
     select,
     step: useCallback((dir: 1 | -1) => dispatch({ type: 'step', dir }), []),
     setPhoto: useCallback((photo: number) => dispatch({ type: 'photo', photo }), []),

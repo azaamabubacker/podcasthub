@@ -6,6 +6,7 @@ import { useStudioState } from '@/hooks/useStudioState';
 import { Backdrop } from './Backdrop';
 import { MediaControls } from './MediaControls';
 import { SetStrip } from './SetStrip';
+import { Filters } from './Filters';
 
 interface Props {
   initialIndex: number;
@@ -59,7 +60,16 @@ export function StudioExplorer({ initialIndex, header, panels }: Props) {
           {`${set.name} selected`}
         </p>
       </main>
-      <SetStrip index={st.index} dimmed={STUDIOS.map(() => false)} onSelect={st.select} />
+      <SetStrip index={st.index} dimmed={st.matched.map((m) => !m)} onSelect={st.select}>
+        <Filters
+          filters={st.filters}
+          matchCount={st.matched.filter(Boolean).length}
+          total={STUDIOS.length}
+          onLocation={st.setLocation}
+          onGuests={st.setGuests}
+          onReset={st.resetFilters}
+        />
+      </SetStrip>
     </div>
   );
 }
