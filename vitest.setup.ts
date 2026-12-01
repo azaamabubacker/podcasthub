@@ -12,3 +12,14 @@ vi.mock('next/image', () => ({
   default: ({ src, alt, fill: _fill, preload: _preload, sizes, ...rest }: Record<string, unknown>) =>
     createElement('img', { ...rest, alt, sizes, src: supabaseLoader({ src: String(src), width: 1920 }), 'data-fill': _fill ? 'true' : undefined, 'data-preload': _preload ? 'true' : undefined }),
 }));
+
+// jsdom has no <dialog> modal support.
+if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.showModal) {
+  HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+    this.setAttribute('open', '');
+  };
+  HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+    this.removeAttribute('open');
+    this.dispatchEvent(new Event('close'));
+  };
+}

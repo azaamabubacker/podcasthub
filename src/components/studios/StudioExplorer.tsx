@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { STUDIOS } from '@/data/studios';
 import { useStudioState } from '@/hooks/useStudioState';
 import { Backdrop } from './Backdrop';
 import { MediaControls } from './MediaControls';
 import { SetStrip } from './SetStrip';
 import { Filters } from './Filters';
+import { DetailsDialog } from './DetailsDialog';
 
 interface Props {
   initialIndex: number;
@@ -17,6 +18,19 @@ interface Props {
 export function StudioExplorer({ initialIndex, header, panels }: Props) {
   const st = useStudioState(initialIndex);
   const set = STUDIOS[st.index];
+
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
+  const openDetails = (e: React.MouseEvent) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-details]');
+    if (!btn) return;
+    opener.current = btn;
+    setDetailsOpen(true);
+  };
+  const closeDetails = () => {
+    setDetailsOpen(false);
+    opener.current?.focus();
+  };
 
   // ← / → change photo, except inside the strip, dialogs or form fields.
   const { step } = st;
@@ -37,7 +51,7 @@ export function StudioExplorer({ initialIndex, header, panels }: Props) {
       {header}
       <main id="main" className="stage">
         <h1 className="sr-only">PodcastHub studios in Dubai</h1>
-        <div className="info">
+        <div className="info" onClick={openDetails}>
           {panels.map((p, i) => (
             <div key={STUDIOS[i].slug} hidden={i !== st.index}>
               {p}
@@ -70,6 +84,7 @@ export function StudioExplorer({ initialIndex, header, panels }: Props) {
           onReset={st.resetFilters}
         />
       </SetStrip>
+      {detailsOpen && <DetailsDialog set={set} onClose={closeDetails} />}
     </div>
   );
 }
