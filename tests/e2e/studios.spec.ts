@@ -89,6 +89,28 @@ test.describe('journey', () => {
   });
 });
 
+test.describe('touch', () => {
+  test.skip(({ isMobile, browserName }) => !isMobile || browserName !== 'chromium', 'touch pointer emulation');
+  test('a real touch swipe across the photo moves to the next photo', async ({ page }) => {
+    await page.goto('/studios');
+    await page.waitForLoadState('networkidle');
+    const vp = page.viewportSize()!;
+    // A point in the middle of the photo band, clear of the controls.
+    const y = Math.round(vp.height * 0.22);
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x: number) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+    const dot2 = page.getByRole('button', { name: 'Photo 2 of 3' });
+    // Retry until hydration has attached the handlers (the first attempt may land before it).
+    await expect(async () => {
+      await touch('touchStart', Math.round(vp.width * 0.8));
+      for (const f of [0.65, 0.5, 0.35]) await touch('touchMove', Math.round(vp.width * f));
+      await touch('touchEnd', Math.round(vp.width * 0.2));
+      await expect(dot2).toHaveAttribute('aria-current', 'true', { timeout: 500 });
+    }).toPass({ timeout: 8000 });
+  });
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('thumbnail links still navigate to the set', async ({ page }) => {

@@ -228,6 +228,24 @@ body {
     background: #fff;
   }
 
+  /* Touch swipe target over the photo area (right column on desktop, band on mobile) */
+  .swipe-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: min(560px, 45%);
+    z-index: 0;
+    touch-action: pan-y;
+  }
+  .info,
+  .media-controls {
+    position: relative;
+    z-index: 1;
+  }
+  .media-status {
+    z-index: 1;
+  }
   .media-status:empty {
     display: none;
   }
@@ -404,6 +422,12 @@ body {
       grid-template-rows: 1fr auto;
       align-items: end;
       padding: 0 16px;
+    }
+    .swipe-zone {
+      left: 0;
+      bottom: auto;
+      top: calc(-1 * var(--header-h, 64px));
+      height: calc(var(--band) - 60px);
     }
     .media-status {
       right: auto;

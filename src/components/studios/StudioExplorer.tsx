@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { STUDIOS } from '@/data/studios';
 import { useStudioState } from '@/hooks/useStudioState';
+import { useSwipe } from '@/hooks/useSwipe';
 import { Backdrop } from './Backdrop';
 import { MediaControls } from './MediaControls';
 import { SetStrip } from './SetStrip';
@@ -34,6 +35,7 @@ export function StudioExplorer({ initialIndex, header, panels }: Props) {
 
   // ← / → change photo, except inside the strip, dialogs or form fields.
   const { step } = st;
+  const swipe = useSwipe(step);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -58,6 +60,7 @@ export function StudioExplorer({ initialIndex, header, panels }: Props) {
             </div>
           ))}
         </div>
+        <div className="swipe-zone" aria-hidden="true" {...swipe} />
         <MediaControls
           count={set.images.length}
           photo={st.photo}

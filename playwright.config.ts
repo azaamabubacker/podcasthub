@@ -11,7 +11,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run start',
     url: `http://localhost:${PORT}/studios`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false, // always test a fresh build (a stale server masked failures twice)
     timeout: 240_000,
   },
   projects: [
