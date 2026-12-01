@@ -1,0 +1,784 @@
+{
+  "desktop": {
+    "title": "Podcast Studio Dubai from AED 352/session — Book Online | PodcastHub",
+    "bodyBg": "rgb(10, 12, 19)",
+    "bodyBgImg": "none",
+    "h1": {
+      "text": "Your Content\nStarts Here",
+      "font": "Archivo, Inter, system-ui, sans-serif",
+      "size": "48px",
+      "weight": "700",
+      "color": "rgb(253, 254, 254)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "radius": "0px",
+      "pad": "0px",
+      "ls": "-0.96px",
+      "tt": "none"
+    },
+    "h2": {
+      "text": "Studio Sets",
+      "font": "Archivo, Inter, system-ui, sans-serif",
+      "size": "32px",
+      "weight": "700",
+      "color": "rgb(253, 254, 254)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "radius": "0px",
+      "pad": "0px",
+      "ls": "-0.32px",
+      "tt": "none"
+    },
+    "h3": {
+      "text": "Aura",
+      "font": "Inter, system-ui, sans-serif",
+      "size": "18px",
+      "weight": "600",
+      "color": "rgb(253, 254, 254)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "radius": "0px",
+      "pad": "0px",
+      "ls": "-0.18px",
+      "tt": "none"
+    },
+    "colors": [
+      [
+        "rgb(253, 254, 254)",
+        82
+      ],
+      [
+        "rgb(195, 199, 209)",
+        48
+      ],
+      [
+        "rgb(116, 163, 228)",
+        31
+      ],
+      [
+        "rgb(255, 255, 255)",
+        3
+      ],
+      [
+        "rgb(0, 122, 231)",
+        1
+      ]
+    ],
+    "bgs": [
+      [
+        "rgb(34, 40, 56)",
+        71
+      ],
+      [
+        "rgb(7, 9, 16)",
+        31
+      ],
+      [
+        "rgb(23, 27, 37)",
+        22
+      ],
+      [
+        "color(srgb 0.0392157 0.0470588 0.0745098 / 0.56)",
+        21
+      ],
+      [
+        "color(srgb 0.992157 0.996078 0.996078 / 0.55)",
+        21
+      ],
+      [
+        "rgb(253, 254, 254)",
+        8
+      ],
+      [
+        "rgb(58, 65, 80)",
+        6
+      ],
+      [
+        "rgb(24, 34, 51)",
+        5
+      ],
+      [
+        "linear-gradient(color(srgb 0.216471 0.23051 0.264235), rgb(23, 27, 37))",
+        4
+      ],
+      [
+        "color(srgb 0.0901961 0.105882 0.145098 / 0.68)",
+        4
+      ],
+      [
+        "linear-gradient(color(srgb 0.992157 0.996078 0.996078 / 0.09), color(srgb 0 0 0 / 0) 55%), none",
+        4
+      ],
+      [
+        "rgb(10, 12, 19)",
+        3
+      ]
+    ],
+    "fonts": [
+      [
+        "Inter 600 16px",
+        38
+      ],
+      [
+        "Inter 400 16px",
+        36
+      ],
+      [
+        "Archivo 600 16px",
+        16
+      ],
+      [
+        "Inter 700 16px",
+        14
+      ],
+      [
+        "Inter 500 16px",
+        10
+      ],
+      [
+        "Inter 600 17px",
+        9
+      ],
+      [
+        "Archivo 700 22px",
+        7
+      ],
+      [
+        "Inter 600 18px",
+        7
+      ],
+      [
+        "Inter 700 18px",
+        4
+      ],
+      [
+        "Inter 700 20px",
+        4
+      ],
+      [
+        "Archivo 700 20px",
+        4
+      ],
+      [
+        "Archivo 700 48px",
+        3
+      ],
+      [
+        "Archivo 700 32px",
+        3
+      ],
+      [
+        "Inter 500 17px",
+        3
+      ],
+      [
+        "Inter 900 17px",
+        2
+      ]
+    ],
+    "radii": [
+      [
+        "999px",
+        82
+      ],
+      [
+        "18px",
+        71
+      ],
+      [
+        "50%",
+        33
+      ],
+      [
+        "14px",
+        16
+      ],
+      [
+        "24px",
+        16
+      ],
+      [
+        "16px",
+        16
+      ],
+      [
+        "24px 24px 0px 0px",
+        14
+      ],
+      [
+        "20px",
+        4
+      ],
+      [
+        "22px",
+        3
+      ],
+      [
+        "12px",
+        3
+      ],
+      [
+        "8px",
+        1
+      ],
+      [
+        "32px",
+        1
+      ]
+    ],
+    "borders": [
+      [
+        "1px rgb(28, 33, 48)",
+        9
+      ],
+      [
+        "1px rgb(58, 65, 80)",
+        2
+      ],
+      [
+        "1px rgb(38, 43, 56)",
+        1
+      ]
+    ],
+    "shadows": [
+      [
+        "rgb(58, 65, 80) 0px 0px 0px 1px inset",
+        20
+      ],
+      [
+        "color(srgb 0.992157 0.996078 0.996078 / 0.3) 0px 0px 0px 1px inset",
+        16
+      ],
+      [
+        "rgb(116, 163, 228) 0px 0px 0px 1.5px inset",
+        11
+      ],
+      [
+        "rgb(38, 43, 56) 0px 0px 0px 1px inset",
+        9
+      ],
+      [
+        "color(srgb 0.992157 0.996078 0.996078 / 0.35) 0px 1px 0px 0px inset, color(srgb 0.0392157 0.0470588 0.0745098 / 0.16) 0p",
+        7
+      ],
+      [
+        "rgb(58, 65, 80) 0px 0px 0px 1.5px inset",
+        6
+      ]
+    ],
+    "btns": [
+      {
+        "text": "All",
+        "bg": "rgb(34, 40, 56)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "14px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 700 16px",
+        "shadow": "rgb(58, 65, 80) 0px 0px 0px 1px inset"
+      },
+      {
+        "text": "S Tower",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(195, 199, 209)",
+        "radius": "14px",
+        "border": "0px rgb(195, 199, 209)",
+        "font": "Inter 500 16px",
+        "shadow": "none"
+      },
+      {
+        "text": "Republik",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(195, 199, 209)",
+        "radius": "14px",
+        "border": "0px rgb(195, 199, 209)",
+        "font": "Inter 500 16px",
+        "shadow": "none"
+      },
+      {
+        "text": "Sky Tower",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(195, 199, 209)",
+        "radius": "14px",
+        "border": "0px rgb(195, 199, 209)",
+        "font": "Inter 500 16px",
+        "shadow": "none"
+      },
+      {
+        "text": "Aura",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "0px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 400 17px",
+        "shadow": "none"
+      },
+      {
+        "text": "Amber",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "0px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 400 17px",
+        "shadow": "none"
+      },
+      {
+        "text": "Select",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(116, 163, 228)",
+        "radius": "999px",
+        "border": "0px rgb(116, 163, 228)",
+        "font": "Archivo 600 16px",
+        "shadow": "rgb(116, 163, 228) 0px 0px 0px 1.5px inset"
+      },
+      {
+        "text": "Delegate",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "0px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 400 17px",
+        "shadow": "none"
+      }
+    ],
+    "fontFaces": [
+      "Inter 300 700 normal",
+      "Archivo 500 700 normal"
+    ],
+    "cssVars": {
+      ":root --background": "220 15% 5%",
+      ":root --foreground": "0 0% 98%",
+      ":root --card": "220 15% 8%",
+      ":root --card-foreground": "0 0% 98%",
+      ":root --popover": "220 15% 8%",
+      ":root --popover-foreground": "0 0% 98%",
+      ":root --primary": "210 60% 65%",
+      ":root --primary-foreground": "220 15% 5%",
+      ":root --secondary": "220 15% 12%",
+      ":root --secondary-foreground": "0 0% 98%",
+      ":root --muted": "220 15% 15%",
+      ":root --muted-foreground": "220 10% 55%",
+      ":root --accent": "190 80% 50%",
+      ":root --accent-foreground": "220 15% 5%",
+      ":root --destructive": "0 84% 60%",
+      ":root --destructive-foreground": "0 0% 98%",
+      ":root --border": "220 15% 18%",
+      ":root --input": "220 15% 18%",
+      ":root --ring": "210 60% 65%",
+      ":root --radius": ".75rem",
+      ":root --success": "142 71% 45%",
+      ":root --success-foreground": "0 0% 98%",
+      ":root --warning": "38 92% 50%",
+      ":root --warning-foreground": "220 15% 5%",
+      ":root --chart-1": "210 90% 60%",
+      ":root --chart-2": "160 84% 45%",
+      ":root --chart-3": "280 80% 65%",
+      ":root --chart-4": "35 95% 55%",
+      ":root --chart-5": "340 80% 60%",
+      ":root --sidebar-background": "220 15% 5%",
+      ":root --sidebar-foreground": "0 0% 98%",
+      ":root --sidebar-primary": "210 60% 65%",
+      ":root --sidebar-primary-foreground": "220 15% 5%",
+      ":root --sidebar-accent": "220 15% 12%",
+      ":root --sidebar-accent-foreground": "0 0% 98%",
+      ":root --sidebar-border": "220 15% 18%",
+      ":root --sidebar-ring": "210 60% 65%",
+      ":root --kb-offset": "0px"
+    },
+    "text": "Skip to Book Now\nPodcast\nHub\nStudios\nBundles\nServices\nعربي\nSign In\nYour Content\nStarts Here\nSelect Date & Time\nFree Consultation\nStudio Tour\nStudio Sets\n7 sets\nAll\nS Tower\nRepublik\nSky Tower\nAura\nAmber\nAura\n\nUp to 5\n\nS Tower, Media City\n\nSelect\nDelegate\nInner Space\nDelegate\n\nUp to 4\n\nS Tower, Media City\n\nSelect\nView\n\nUp to 2\n\nS Tower, Media City\n\nSelect\nThe Boardroom\n\nUp to 2\n\nStudio Republik, SZR\n\nSelect\nPodcastHub x Dunkin\n\nUp to 2\n\nSky Tower, DIFC\n\nSelect\nThe Study\n\n1 seat\n\nStudio Republik, SZR\n\nSelect\nThe Lounge\n\nUp to 2\n\nStudio Republik, SZR\n\nSelect\n1 of 7\nSee All\nBundles\n?\nSee All\nfrom AED 352\nper session\nCustomize Your Bundle\n1\nYour sessions\n2\nYour service\n3\nYour add-ons\nChoose the sessions, the service and the add-ons, and see the price as you build.\nStart Building\nfrom AED 352\nper session\nAudio & Video\n1×\nAudio & Video\nRaw 4K video and audio, delivered within 24 hours. Edit at your own pace.\nSee Bundle\nfrom AED 632\nper session\nReady to Publish\n1×\nAudio & Video\n1×\nEpisode Edit\nFull edited episode, publish-ready, audio-mastered.\nSee Bundle\nfrom AED 1,392\nper session\nFully Packaged Episode\n1×\nAudio & Video\n1×\nEpisode Edit\n1×\nSignature Trailer\n1×\nThumbnail\nEdited episode plus a branded trailer and thumbnail.\nSee Bundle\nMore Services\nSee All\nBuild Your Show\n\nFrom idea to episode\n\nGet in Touch\nPersonal Branding\n\nGrow your name on camera\n\nSign Up for 2 Free Reels\nOutdoor Shoot\n\nWe film wherever you are\n\nGet in Touch\nEvents\n\nFilmed at your venue\n\nGet in Touch\nTalk to Us\n+971"
+  },
+  "mobile": {
+    "title": "Podcast Studio Dubai from AED 352/session — Book Online | PodcastHub",
+    "bodyBg": "rgb(10, 12, 19)",
+    "bodyBgImg": "none",
+    "h1": {
+      "text": "Your Content\n Starts Here",
+      "font": "Archivo, Inter, system-ui, sans-serif",
+      "size": "19.5px",
+      "weight": "700",
+      "color": "rgb(253, 254, 254)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "radius": "0px",
+      "pad": "0px",
+      "ls": "-0.2925px",
+      "tt": "none"
+    },
+    "h2": {
+      "text": "Studio Sets",
+      "font": "Archivo, Inter, system-ui, sans-serif",
+      "size": "22px",
+      "weight": "700",
+      "color": "rgb(253, 254, 254)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "radius": "0px",
+      "pad": "0px",
+      "ls": "-0.22px",
+      "tt": "none"
+    },
+    "h3": {
+      "text": "Aura",
+      "font": "Inter, system-ui, sans-serif",
+      "size": "20px",
+      "weight": "600",
+      "color": "rgb(253, 254, 254)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "radius": "0px",
+      "pad": "0px",
+      "ls": "-0.1px",
+      "tt": "none"
+    },
+    "colors": [
+      [
+        "rgb(253, 254, 254)",
+        63
+      ],
+      [
+        "rgb(195, 199, 209)",
+        46
+      ],
+      [
+        "rgb(116, 163, 228)",
+        31
+      ],
+      [
+        "rgb(255, 255, 255)",
+        3
+      ],
+      [
+        "rgb(0, 122, 231)",
+        1
+      ]
+    ],
+    "bgs": [
+      [
+        "rgb(34, 40, 56)",
+        61
+      ],
+      [
+        "rgb(7, 9, 16)",
+        31
+      ],
+      [
+        "rgb(23, 27, 37)",
+        21
+      ],
+      [
+        "color(srgb 0.0392157 0.0470588 0.0745098 / 0.56)",
+        21
+      ],
+      [
+        "color(srgb 0.992157 0.996078 0.996078 / 0.55)",
+        21
+      ],
+      [
+        "rgb(253, 254, 254)",
+        8
+      ],
+      [
+        "rgb(58, 65, 80)",
+        6
+      ],
+      [
+        "rgb(24, 34, 51)",
+        5
+      ],
+      [
+        "linear-gradient(color(srgb 0.216471 0.23051 0.264235), rgb(23, 27, 37))",
+        4
+      ],
+      [
+        "color(srgb 0.0901961 0.105882 0.145098 / 0.68)",
+        4
+      ],
+      [
+        "linear-gradient(color(srgb 0.992157 0.996078 0.996078 / 0.09), color(srgb 0 0 0 / 0) 55%), none",
+        4
+      ],
+      [
+        "rgb(10, 12, 19)",
+        3
+      ]
+    ],
+    "fonts": [
+      [
+        "Inter 400 16px",
+        36
+      ],
+      [
+        "Inter 600 16px",
+        33
+      ],
+      [
+        "Archivo 600 16px",
+        16
+      ],
+      [
+        "Inter 700 16px",
+        14
+      ],
+      [
+        "Inter 500 16px",
+        11
+      ],
+      [
+        "Inter 700 18px",
+        10
+      ],
+      [
+        "Inter 600 20px",
+        7
+      ],
+      [
+        "Archivo 700 20px",
+        4
+      ],
+      [
+        "Archivo 700 19.5px",
+        3
+      ],
+      [
+        "Archivo 700 22px",
+        3
+      ],
+      [
+        "Archivo 700 18px",
+        2
+      ],
+      [
+        "\"Geeza Pro\" 600 16px",
+        2
+      ],
+      [
+        "Inter 400 17px",
+        2
+      ],
+      [
+        "Inter 700 17px",
+        1
+      ]
+    ],
+    "radii": [
+      [
+        "999px",
+        76
+      ],
+      [
+        "16px",
+        68
+      ],
+      [
+        "50%",
+        37
+      ],
+      [
+        "14px",
+        16
+      ],
+      [
+        "24px",
+        16
+      ],
+      [
+        "24px 24px 0px 0px",
+        14
+      ],
+      [
+        "12.96px",
+        5
+      ],
+      [
+        "20px",
+        4
+      ],
+      [
+        "12px",
+        3
+      ],
+      [
+        "8px",
+        1
+      ],
+      [
+        "22px",
+        1
+      ],
+      [
+        "18px",
+        1
+      ]
+    ],
+    "borders": [
+      [
+        "1px rgb(28, 33, 48)",
+        9
+      ],
+      [
+        "1px rgb(58, 65, 80)",
+        3
+      ]
+    ],
+    "shadows": [
+      [
+        "rgb(58, 65, 80) 0px 0px 0px 1px inset",
+        18
+      ],
+      [
+        "color(srgb 0.992157 0.996078 0.996078 / 0.3) 0px 0px 0px 1px inset",
+        14
+      ],
+      [
+        "rgb(116, 163, 228) 0px 0px 0px 1.5px inset",
+        11
+      ],
+      [
+        "rgb(58, 65, 80) 0px 0px 0px 1.5px inset",
+        6
+      ],
+      [
+        "rgb(38, 43, 56) 0px 0px 0px 1px inset",
+        6
+      ],
+      [
+        "rgb(38, 43, 56) 0px 1px 0px 0px inset",
+        6
+      ]
+    ],
+    "btns": [
+      {
+        "text": "All",
+        "bg": "rgb(34, 40, 56)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "14px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 700 16px",
+        "shadow": "rgb(58, 65, 80) 0px 0px 0px 1px inset"
+      },
+      {
+        "text": "S Tower",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(195, 199, 209)",
+        "radius": "14px",
+        "border": "0px rgb(195, 199, 209)",
+        "font": "Inter 500 16px",
+        "shadow": "none"
+      },
+      {
+        "text": "Republik",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(195, 199, 209)",
+        "radius": "14px",
+        "border": "0px rgb(195, 199, 209)",
+        "font": "Inter 500 16px",
+        "shadow": "none"
+      },
+      {
+        "text": "Sky Tower",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(195, 199, 209)",
+        "radius": "14px",
+        "border": "0px rgb(195, 199, 209)",
+        "font": "Inter 500 16px",
+        "shadow": "none"
+      },
+      {
+        "text": "Aura",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "0px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 400 17px",
+        "shadow": "none"
+      },
+      {
+        "text": "Amber",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "0px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 400 17px",
+        "shadow": "none"
+      },
+      {
+        "text": "Select",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(116, 163, 228)",
+        "radius": "999px",
+        "border": "0px rgb(116, 163, 228)",
+        "font": "Archivo 600 16px",
+        "shadow": "rgb(116, 163, 228) 0px 0px 0px 1.5px inset"
+      },
+      {
+        "text": "Delegate",
+        "bg": "rgba(0, 0, 0, 0)",
+        "bgImg": "none",
+        "color": "rgb(253, 254, 254)",
+        "radius": "0px",
+        "border": "0px rgb(253, 254, 254)",
+        "font": "Inter 400 17px",
+        "shadow": "none"
+      }
+    ],
+    "fontFaces": [
+      "Inter 300 700 normal",
+      "Archivo 500 700 normal"
+    ],
+    "cssVars": {
+      ":root --background": "220 15% 5%",
+      ":root --foreground": "0 0% 98%",
+      ":root --card": "220 15% 8%",
+      ":root --card-foreground": "0 0% 98%",
+      ":root --popover": "220 15% 8%",
+      ":root --popover-foreground": "0 0% 98%",
+      ":root --primary": "210 60% 65%",
+      ":root --primary-foreground": "220 15% 5%",
+      ":root --secondary": "220 15% 12%",
+      ":root --secondary-foreground": "0 0% 98%",
+      ":root --muted": "220 15% 15%",
+      ":root --muted-foreground": "220 10% 55%",
+      ":root --accent": "190 80% 50%",
+      ":root --accent-foreground": "220 15% 5%",
+      ":root --destructive": "0 84% 60%",
+      ":root --destructive-foreground": "0 0% 98%",
+      ":root --border": "220 15% 18%",
+      ":root --input": "220 15% 18%",
+      ":root --ring": "210 60% 65%",
+      ":root --radius": ".75rem",
+      ":root --success": "142 71% 45%",
+      ":root --success-foreground": "0 0% 98%",
+      ":root --warning": "38 92% 50%",
+      ":root --warning-foreground": "220 15% 5%",
+      ":root --chart-1": "210 90% 60%",
+      ":root --chart-2": "160 84% 45%",
+      ":root --chart-3": "280 80% 65%",
+      ":root --chart-4": "35 95% 55%",
+      ":root --chart-5": "340 80% 60%",
+      ":root --sidebar-background": "220 15% 5%",
+      ":root --sidebar-foreground": "0 0% 98%",
+      ":root --sidebar-primary": "210 60% 65%",
+      ":root --sidebar-primary-foreground": "220 15% 5%",
+      ":root --sidebar-accent": "220 15% 12%",
+      ":root --sidebar-accent-foreground": "0 0% 98%",
+      ":root --sidebar-border": "220 15% 18%",
+      ":root --sidebar-ring": "210 60% 65%",
+      ":root --kb-offset": "0px"
+    },
+    "text": "Skip to Book Now\nPodcast\nHub\nعربي\nSign In\nYour Content\n Starts Here\nSelect Date & Time\nFree Consultation\nStudio Tour\nStudio Sets\n7 sets\nAll\nS Tower\nRepublik\nSky Tower\nAura\nAmber\nAura\n\nUp to 5\n\nS Tower, Media City\n\nSelect\nDelegate\nInner Space\nDelegate\n\nUp to 4\n\nS Tower, Media City\n\nSelect\nView\n\nUp to 2\n\nS Tower, Media City\n\nSelect\nThe Boardroom\n\nUp to 2\n\nStudio Republik, SZR\n\nSelect\nPodcastHub x Dunkin\n\nUp to 2\n\nSky Tower, DIFC\n\nSelect\nThe Study\n\n1 seat\n\nStudio Republik, SZR\n\nSelect\nThe Lounge\n\nUp to 2\n\nStudio Republik, SZR\n\nSelect\n1 of 7\nSee All\nBundles\n?\nSee All\nfrom AED 352\nper session\nCustomize Your Bundle\n1\nYour sessions\n2\nYour service\n3\nYour add-ons\nChoose the sessions, the service and the add-ons, and see the price as you build.\nStart Building\nfrom AED 352\nper session\nAudio & Video\n1×\nAudio & Video\nRaw 4K video and audio, delivered within 24 hours. Edit at your own pace.\nSee Bundle\nfrom AED 632\nper session\nReady to Publish\n1×\nAudio & Video\n1×\nEpisode Edit\nFull edited episode, publish-ready, audio-mastered.\nSee Bundle\nfrom AED 1,392\nper session\nFully Packaged Episode\n1×\nAudio & Video\n1×\nEpisode Edit\n1×\nSignature Trailer\n1×\nThumbnail\nEdited episode plus a branded trailer and thumbnail.\nSee Bundle\nMore Services\nSee All\nBuild Your Show\n\nFrom idea to episode\n\nGet in Touch\nPersonal Branding\n\nGrow your name on camera\n\nSign Up for 2 Free Reels\nOutdoor Shoot\n\nWe film wherever you are\n\nGet in Touch\nEvents\n\nFilmed at your venue\n\nGet in Touch\nOur Studios\nStudio\nMonday – Saturday\nDi"
+  }
+}

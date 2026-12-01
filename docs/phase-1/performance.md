@@ -53,7 +53,7 @@
 - `lcp-discovery`: LCP image not discoverable in the HTML and `loading=lazy`.
 - `unsized-images`: no `width`/`height` on `<img>`.
 - `cache-insight`: ~254 KiB, because 5 videos are `no-cache`.
-- `image-delivery`: 64–287 KiB, JPEG only, no AVIF/WebP.
+- `image-delivery`: 64–287 KiB, mainly oversized images for their display size (WebP is already negotiated; no AVIF).
 - `legacy-javascript`: 21 KiB.
 - `third-party-cookies`: 10.
 - Mobile only: main-thread 3.1 s, bootup 1.5 s, TTI 11.6 s.

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PodcastHub — Studios (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://rzquckrxhsmgpddzokzj.supabase.co">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0C13;--card:#171B25;--sf:#222838;--ln:#262B38;--ln2:#3A4150;--tx:#FDFEFE;--tx2:#C3C7D1;--pr:#74A3E4;--hl:#F5B82E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--hl);outline-offset:3px;border-radius:6px}
+.disp{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:700;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--tx);color:var(--bg);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+
+/* one-screen shell: header / stage / strip */
+.app{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;position:relative;isolation:isolate}
+.backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#05070c}
+.backdrop img,.backdrop video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .45s ease}
+.backdrop .on{opacity:1}
+.app::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,12,19,.94) 0%,rgba(10,12,19,.82) 26%,rgba(10,12,19,.25) 52%,rgba(10,12,19,0) 70%),
+             linear-gradient(0deg,rgba(10,12,19,.96) 0%,rgba(10,12,19,.6) 16%,rgba(10,12,19,0) 34%),
+             linear-gradient(180deg,rgba(10,12,19,.7),rgba(10,12,19,0) 14%)}
+
+header{display:flex;align-items:center;gap:22px;padding:16px clamp(16px,4vw,48px)}
+.logo{font-size:18px;text-decoration:none}.logo b{color:var(--pr);font-weight:700}
+header nav{display:flex;gap:20px;font-size:13.5px;color:var(--tx2)}
+header nav a{text-decoration:none}header nav a[aria-current]{color:var(--tx)}
+.hspace{margin-left:auto}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(253,254,254,.28);padding:9px 15px;font-size:13px;text-decoration:none;white-space:nowrap;background:rgba(10,12,19,.35);backdrop-filter:blur(8px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:linear-gradient(180deg,#1A8BF5,#0066D6);color:#fff;font-weight:600;padding:12px 22px;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,102,214,.35)}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,520px) 1fr;align-items:center;padding:0 clamp(16px,4vw,48px);min-height:0}
+.info{min-height:0}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--tx2);margin:0 0 10px}
+.eyebrow .dot{width:4px;height:4px;border-radius:9px;background:var(--ln2)}
+h1{font-size:clamp(34px,4.6vw,64px);line-height:1;margin:0 0 10px}
+.tag{color:var(--pr);font-weight:600;font-size:14px;letter-spacing:.04em;margin:0 0 14px}
+.desc{font-size:15px;line-height:1.6;color:var(--tx2);margin:0 0 16px;max-width:470px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.desc.missing{font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chip{font-size:12px;border-radius:999px;padding:5px 11px;background:rgba(34,40,56,.75);box-shadow:inset 0 0 0 1px var(--ln2)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--tx);margin:0 0 20px}
+.facts span{display:inline-flex;align-items:center;gap:8px}
+.facts svg{width:16px;height:16px;fill:none;stroke:var(--pr);stroke-width:1.8}
+.share{font-size:12px;color:var(--hl)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:11.5px;color:var(--tx2);margin:10px 0 0;opacity:.85}
+
+/* photo controls on the image side */
+.mediactl{justify-self:end;align-self:end;display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(10,12,19,.55);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(253,254,254,.28)}
+.dots{display:flex;gap:6px;padding:0 4px}
+.dots button{width:8px;height:8px;border-radius:9px;background:rgba(253,254,254,.45);transition:width .2s}
+.dots button[aria-current=true]{width:22px;background:#fff}
+.dots .vid{width:auto;height:auto;background:none;font-size:11px;color:#fff;opacity:.8}
+
+/* bottom strip: filters + all 9 sets, always fits, never scrolls */
+.strip{min-width:0;padding:0 clamp(16px,4vw,48px) max(16px,env(safe-area-inset-bottom));position:relative}
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--tx2)}
+.tabs{display:inline-flex;gap:2px;padding:3px;border-radius:16px;background:rgba(10,12,19,.6);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--ln)}
+.tabs button{border-radius:13px;padding:6px 12px;font-size:12px;color:var(--tx2);white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--sf);color:var(--tx);font-weight:700;box-shadow:inset 0 0 0 1px var(--ln2)}
+.count{margin-left:auto}
+.sets{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.set{position:relative;display:block;width:100%;text-align:left;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--ln);transition:opacity .2s,transform .2s,box-shadow .2s}
+.set img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.set span{display:block;padding:6px 8px 7px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set small{display:block;padding:0 8px 7px;margin-top:-5px;font-size:10.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set[aria-current=true]{box-shadow:inset 0 0 0 2px var(--pr);transform:translateY(-3px)}
+.set.dim{opacity:.28}
+.set:hover{opacity:1}
+
+/* mobile: image top, info, compact 2-row strip — still one screen */
+@media (max-width:760px){
+  .app{--band:46dvh}
+  header{padding:12px 16px;gap:10px} header nav{display:none}
+  .app::after{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) 46%,rgba(10,12,19,.55) 62%,rgba(10,12,19,0) 78%),linear-gradient(180deg,rgba(10,12,19,.75),rgba(10,12,19,0) 16%)}
+  .backdrop img,.backdrop video{height:var(--band);object-position:center}
+  .stage{grid-template-columns:1fr;grid-template-rows:1fr auto;align-items:end;padding:0 16px}
+  .mediactl{grid-row:1;justify-self:center;align-self:end;margin:0 0 12px}
+  .info{grid-row:2}
+  h1{font-size:30px;margin-bottom:6px}
+  .tag{font-size:12px;margin-bottom:8px}
+  .desc{font-size:13.5px;-webkit-line-clamp:2;margin-bottom:10px}
+  .chips{display:none}
+  .facts{font-size:12.5px;gap:4px 14px;margin-bottom:12px}
+  .actions .cta{flex:1;padding:12px}
+  .note{display:none}
+  .filters{gap:6px;margin:12px 0 8px}.filters .lbl,.count{display:none}
+  .tabs button{padding:6px 9px;font-size:11.5px}
+  .sets{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:4px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sets::-webkit-scrollbar{display:none}
+  .sets li{flex:0 0 calc((100vw - 48px) / 3.3);scroll-snap-align:start;min-width:0}
+  .set img{aspect-ratio:4/3}
+  .set span{font-size:11.5px;padding:5px 7px 6px}
+  .set small{display:none}
+}
+@media (max-width:760px) and (max-height:760px){ .app{--band:40dvh} .desc{-webkit-line-clamp:2} .set img{aspect-ratio:16/10} }
+@media (max-width:760px) and (max-height:680px){ .desc{display:none} }
+@media (min-width:761px) and (max-height:760px){ .desc{-webkit-line-clamp:2} .chips{display:none} .set img{aspect-ratio:16/8} }
+@media (max-width:760px){.concept{display:none} .strip::after{content:"";position:absolute;right:0;bottom:max(16px,env(safe-area-inset-bottom));width:36px;height:calc(100% - 60px);background:linear-gradient(90deg,rgba(10,12,19,0),var(--bg));pointer-events:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+dialog{max-width:min(560px,92vw);border:0;border-radius:20px;background:var(--card);color:var(--tx);padding:24px;box-shadow:inset 0 0 0 1px var(--ln2)}
+dialog::backdrop{background:rgba(5,7,12,.7);backdrop-filter:blur(4px)}
+dialog p{color:var(--tx2);line-height:1.6;font-size:14.5px}
+.concept{position:fixed;left:8px;bottom:4px;opacity:.7;z-index:5;font-size:10.5px;color:var(--tx2);background:rgba(10,12,19,.6);padding:4px 8px;border-radius:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#sets">Skip to studio list</a>
+<div class="app">
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <header>
+    <a class="logo disp" href="#">Podcast<b>Hub</b></a>
+    <nav aria-label="Main"><a href="#" aria-current="page">Studios</a><a href="#">Services</a><a href="#">Locations</a><a href="#">Blog</a></nav>
+    <span class="hspace"></span>
+    <a class="pill" href="#" lang="ar">عربي</a>
+    <a class="cta" href="https://booking.podcasthub.ae/" target="_blank" rel="noopener" style="padding:9px 18px">Book Now</a>
+  </header>
+
+  <main class="stage" id="main">
+    <section class="info" aria-live="polite" aria-labelledby="name">
+      <p class="eyebrow"><span id="loc"></span><span class="dot"></span><span id="pos"></span></p>
+      <h1 class="disp" id="name"></h1>
+      <p class="tag" id="tag"></p>
+      <p class="desc" id="desc"></p>
+      <div class="chips" id="chips"></div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.3 4 2 4.5 4.6"/></svg><span id="cap"></span></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="hours"></span></span>
+        <span class="share" id="share"></span>
+      </div>
+      <div class="actions">
+        <a class="cta" id="book" target="_blank" rel="noopener">Book this set <span aria-hidden="true">↗</span></a>
+        <button class="pill" id="more" type="button">Details</button>
+      </div>
+      <p class="note">Opens booking.podcasthub.ae with this set selected.</p>
+    </section>
+    <div class="mediactl" aria-label="Photos of the selected set">
+      <button class="round" id="prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="dots" id="dots"></div>
+      <button class="round" id="next" type="button" aria-label="Next photo">›</button>
+      <button class="pill" id="play" type="button" aria-pressed="false">▶ Play video</button>
+    </div>
+  </main>
+
+  <nav class="strip" aria-label="All studio sets">
+    <div class="filters">
+      <span class="lbl">Location</span>
+      <div class="tabs" role="group" aria-label="Filter by location" id="fLoc"></div>
+      <span class="lbl">Guests</span>
+      <div class="tabs" role="group" aria-label="Filter by guests" id="fGuests"></div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <ul class="sets" id="sets"></ul>
+  </nav>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <h2 class="disp" id="dlgTitle" style="margin:0 0 6px;font-size:26px"></h2>
+  <div class="tag" id="dlgTag" style="margin:0"></div>
+  <p id="dlgDesc"></p>
+  <div class="chips" id="dlgChips"></div>
+  <form method="dialog"><button class="pill" type="submit">Close</button></form>
+</dialog>
+<div class="concept">Concept mockup · real studio data</div>
+
+<script>
+const STUDIOS = [{"id":"0965e593-9c90-47da-be65-a3e1a05235f0","name":"View","loc":"S Tower, Media City","area":"Media City","max":2,"cap":"1–2 guests","tagline":"BRIGHT & CINEMATIC","desc":"Our flagship setup. A skyline-framed serene set built for intimate, personal conversations with natural light and an unobstructed view over Dubai Media City. Perfect for reflective interviews, personal storytelling, and cinematic founder portraits.","features":["Skyline View","Natural Light","Multi-Cam"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/view-loop-720.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/view-1.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/view-2.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/view-3.jpg"],"book":"https://booking.podcasthub.ae/set?setup=0965e593-9c90-47da-be65-a3e1a05235f0"},{"id":"3559ca3d-5e5d-41d9-afc7-00ebfcc39c35","name":"Aura","loc":"S Tower, Media City","area":"Media City","max":5,"cap":"1–5 guests","tagline":"GOLDEN & CINEMATIC","desc":"A warm, sophisticated lounge anchored by a sculptural backlit ring on a stone feature wall. Designed for panels, in-depth interviews, and brand storytelling that needs to feel premium without being clinical.","features":["Statement Lighting","Multi-Cam","Broadcast Audio"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778708788407491000-NDYwMg.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778708792093314000-NDYwMg.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778708793109594000-NDYwMg.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778708795058734000-NDYwMg.jpg"],"book":"https://booking.podcasthub.ae/set?setup=3559ca3d-5e5d-41d9-afc7-00ebfcc39c35"},{"id":"8031e34a-4779-4e15-8e54-a45126d11bc6","name":"Delegate","loc":"S Tower, Media City","area":"Media City","max":4,"cap":"1–4 guests","tagline":"CORPORATE & PREMIUM","desc":"An executive boardroom configuration with four-seat capacity and an individual mic on every chair. Ideal for leadership discussions, panel interviews, and corporate roundtables that demand authority on camera.","features":["4-Seat Boardroom","Pro Mics","Cinematic Audio"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778709826335939000-MTU3ND.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709827972718000-MTU3ND.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709828886931000-MTU3ND.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709829616871000-MTU3ND.jpg"],"book":"https://booking.podcasthub.ae/set?setup=8031e34a-4779-4e15-8e54-a45126d11bc6"},{"id":"b0ef5b8d-8ee2-433c-aa4b-41b36212850a","name":"The Lounge","loc":"Studio Republik, SZR","area":"SZR","max":2,"cap":"1–2 guests","tagline":"SOFT & CONVERSATIONAL","desc":"Two white bouclé armchairs set against a black console with warm under-lit shelving and a single gold sculpture, the most relaxed set at Studio Republik on Sheikh Zayed Road. Designed for two-person conversations that should feel unhurried: founder chats, guest interviews, and long-form episodes where the room does the disarming for you.","features":["Twin Armchairs","Warm Under-Lighting","Pro Audio"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-lounge/loop.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-lounge/01.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-lounge/02.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-lounge/03.jpg"],"book":"https://booking.podcasthub.ae/set?setup=b0ef5b8d-8ee2-433c-aa4b-41b36212850a"},{"id":"9a22b5fe-f6f8-4cd0-a4e2-29dd8474f186","name":"PodcastHub x Dunkin","loc":"Sky Tower, Difc","area":"DIFC","max":2,"cap":"1–2 guests","tagline":null,"desc":null,"features":[],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778709837065257000-MTU3ND.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709839114848000-MTU3ND.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709840464129000-MTU3ND.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709841125303000-MTU3ND.jpg"],"book":"https://booking.podcasthub.ae/set?setup=9a22b5fe-f6f8-4cd0-a4e2-29dd8474f186"},{"id":"ce5abca3-18f3-4be0-a2b1-7cdc22ecc7cb","name":"The Boardroom","loc":"Studio Republik, SZR","area":"SZR","max":2,"cap":"1–2 guests","tagline":"EXECUTIVE & COMPOSED","desc":"Two cream leather executive chairs face each other across a walnut table, framed by dark acoustic panelling and a boom mic on each side. The most formal set at Studio Republik on Sheikh Zayed Road, made for leadership two-handers, investor conversations, and corporate interviews that need to read as authoritative the moment the frame opens.","features":["2-Seat Table","Dual Boom Mics","Acoustic Panels"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-boardroom/loop.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-boardroom/01.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-boardroom/02.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-boardroom/03.jpg"],"book":"https://booking.podcasthub.ae/set?setup=ce5abca3-18f3-4be0-a2b1-7cdc22ecc7cb"},{"id":"00ee5ef6-fb8b-49d4-84a0-0a656b9e5228","name":"Amber","loc":"S Tower, Media City","area":"Media City","max":2,"cap":"1–2 guests","tagline":"WARM & EDITORIAL","desc":"A golden-toned intimate setting with twin armchairs and articulated task lighting. Designed for two-person conversations that benefit from cinematic warmth, founder portraits, brand interviews, and longform storytelling.","features":["Twin-Camera","Warm Lighting","Pro Audio"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778785992-amber-video.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-amber-1.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-amber-2.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-amber-3.jpg"],"book":"https://booking.podcasthub.ae/set?setup=00ee5ef6-fb8b-49d4-84a0-0a656b9e5228"},{"id":"6ad0f71b-3f42-4901-80e6-a4c3b8363c2f","name":"The Study","loc":"Studio Republik, SZR","area":"SZR","max":1,"cap":"1 guest","tagline":"LITERARY & INTIMATE","desc":"A single cognac tufted leather wing chair beneath a warm floor lamp, backed by a styled bookshelf, our quietest set at Studio Republik on Sheikh Zayed Road. Built for one voice: thought-leadership monologues, audiobook-style reads, and solo episodes where the room should feel like a private study rather than a stage.","features":["Solo Seat","Styled Bookshelf","Pro Mic"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-study/loop.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-study/01.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-study/02.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-study/03.jpg"],"book":"https://booking.podcasthub.ae/set?setup=6ad0f71b-3f42-4901-80e6-a4c3b8363c2f"},{"id":"c957669c-955f-4b11-95aa-eac5d606246b","name":"Inner Space","loc":"S Tower, Media City","area":"Media City","max":1,"cap":"1 guest","tagline":"SOLO & FOCUSED","desc":"A monologue-style solo studio with a single executive seat, pro broadcast mic, and warm walnut backdrop. Distraction-free and intentionally minimal, built for thought-leadership monologues, voiceover work, and solo creator content.","features":["Solo Seat","Pro Mic","Editorial"],"video":"https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778785992-inner-video.mp4","images":["https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-inner-1.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-inner-2.jpg","https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-inner-3.jpg"],"book":"https://booking.podcasthub.ae/set?setup=c957669c-955f-4b11-95aa-eac5d606246b"}];
+const HOURS = { 'Media City':'Mon–Sat · 10 AM – 10 PM', 'DIFC':'Mon–Sat · 11 AM – 8 PM', 'SZR':'Mon–Sat · 11 AM – 8 PM' };
+const SHARES = { 'Aura':'Amber', 'Amber':'Aura', 'Delegate':'Inner Space', 'Inner Space':'Delegate' };
+const img = (u, w) => `${u}?width=${w}&height=${Math.round(w * 9 / 16)}&quality=82&resize=cover`;
+const $ = (id) => document.getElementById(id);
+const titleCase = (t) => t ? t.toLowerCase().replace(/(^|\s|&)\w/g, (m) => m.toUpperCase()) : t;
+let cur = 0, photo = 0, filt = { loc: 'All', g: 0 };
+
+function setBackdrop(src, srcset) {
+  const bd = $('backdrop');
+  const el = new Image();
+  el.alt = ''; el.decoding = 'async'; el.fetchPriority = 'high';
+  el.sizes = innerWidth <= 760 ? `${Math.ceil(innerHeight * (innerHeight <= 760 ? .40 : .46) * 16 / 9)}px` : `${Math.ceil(Math.max(innerWidth, innerHeight * 16 / 9))}px`; el.srcset = srcset; el.src = src;
+  const show = () => { [...bd.children].forEach((c) => c.classList.remove('on')); el.classList.add('on'); setTimeout(() => [...bd.children].slice(0, -1).forEach((c) => c.remove()), 500); };
+  bd.append(el); el.complete ? requestAnimationFrame(show) : (el.onload = show);
+}
+function showPhoto() {
+  const s = STUDIOS[cur], u = s.images[photo];
+  setBackdrop(img(u, 1920), [960, 1440, 1920, 2560].map((w) => `${img(u, w)} ${w}w`).join(', '));
+  $('dots').innerHTML = s.images.map((_, i) => `<button type="button" aria-label="Photo ${i + 1} of ${s.images.length}" aria-current="${i === photo}"></button>`).join('');
+  [...$('dots').children].forEach((b, i) => b.onclick = () => { photo = i; showPhoto(); });
+  $('play').setAttribute('aria-pressed', 'false'); $('play').textContent = '▶ Play video';
+}
+function select(i) {
+  cur = i; photo = 0;
+  const s = STUDIOS[i];
+  $('loc').textContent = s.loc; $('pos').textContent = `Set ${i + 1} of ${STUDIOS.length}`;
+  $('name').textContent = s.name;
+  $('tag').textContent = titleCase(s.tagline) || '';
+  $('desc').textContent = s.desc || 'Description coming soon.';
+  $('desc').classList.toggle('missing', !s.desc);
+  $('chips').innerHTML = s.features.map((f) => `<span class="chip">${f}</span>`).join('');
+  $('cap').textContent = s.cap; $('hours').textContent = HOURS[s.area];
+  $('share').textContent = SHARES[s.name] ? `Shares a room with ${SHARES[s.name]}` : '';
+  $('book').href = s.book; $('book').setAttribute('aria-label', `Book ${s.name} on booking.podcasthub.ae (opens in new tab)`);
+  [...$('sets').querySelectorAll('.set')].forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
+  const sel = $('sets').querySelectorAll('.set')[i]; if (sel && $('sets').scrollWidth > $('sets').clientWidth) $('sets').scrollTo({ left: $('sets').scrollLeft + sel.getBoundingClientRect().left - $('sets').getBoundingClientRect().left - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  showPhoto();
+}
+function renderSets() {
+  $('sets').innerHTML = STUDIOS.map((s, i) => `<li><button class="set" type="button" data-i="${i}" aria-label="${s.name}, ${s.loc}, ${s.cap}"><img src="${img(s.images[0], 400)}" alt="" loading="${i < 5 ? 'eager' : 'lazy'}"><span>${s.name}</span><small>${s.area} · ${s.cap.replace(' guests', '').replace(' guest', '')}</small></button></li>`).join('');
+  $('sets').querySelectorAll('.set').forEach((b) => b.onclick = () => select(+b.dataset.i));
+}
+function renderFilters() {
+  const locs = ['All', 'Media City', 'DIFC', 'SZR'], gs = [[0, 'Any'], [1, '1'], [2, '2'], [4, '3–4'], [5, '5']];
+  $('fLoc').innerHTML = locs.map((l) => `<button type="button" aria-pressed="${filt.loc === l}" data-v="${l}">${l}</button>`).join('');
+  $('fGuests').innerHTML = gs.map(([v, l]) => `<button type="button" aria-pressed="${filt.g === v}" data-v="${v}">${l}</button>`).join('');
+  $('fLoc').querySelectorAll('button').forEach((b) => b.onclick = () => { filt.loc = b.dataset.v; applyFilters(); });
+  $('fGuests').querySelectorAll('button').forEach((b) => b.onclick = () => { filt.g = +b.dataset.v; applyFilters(); });
+}
+function applyFilters() {
+  renderFilters();
+  const ok = STUDIOS.map((s) => (filt.loc === 'All' || s.area === filt.loc) && s.max >= filt.g);
+  $('sets').querySelectorAll('.set').forEach((b, i) => { b.classList.toggle('dim', !ok[i]); });
+  const n = ok.filter(Boolean).length;
+  $('count').textContent = n ? `${n} of ${STUDIOS.length} sets match` : 'No sets match. Try fewer guests.';
+  if (n && !ok[cur]) select(ok.indexOf(true));
+}
+$('prev').onclick = () => { photo = (photo + STUDIOS[cur].images.length - 1) % STUDIOS[cur].images.length; showPhoto(); };
+$('next').onclick = () => { photo = (photo + 1) % STUDIOS[cur].images.length; showPhoto(); };
+$('play').onclick = () => {
+  const bd = $('backdrop'), s = STUDIOS[cur];
+  if ($('play').getAttribute('aria-pressed') === 'true') { showPhoto(); return; }
+  const v = document.createElement('video');
+  Object.assign(v, { src: s.video, muted: true, loop: true, playsInline: true, preload: 'auto', poster: img(s.images[0], 1280) });
+  v.oncanplay = () => { [...bd.children].forEach((c) => c.classList.remove('on')); v.classList.add('on'); v.play(); };
+  bd.append(v);
+  $('play').setAttribute('aria-pressed', 'true'); $('play').textContent = '❚❚ Pause video';
+};
+$('more').onclick = () => { const s = STUDIOS[cur]; $('dlgTitle').textContent = s.name; $('dlgTag').textContent = titleCase(s.tagline) || ''; $('dlgDesc').textContent = s.desc || 'Description coming soon.'; $('dlgChips').innerHTML = s.features.map((f) => `<span class="chip">${f}</span>`).join(''); $('dlg').showModal(); };
+document.addEventListener('keydown', (e) => { if (e.target.closest('dialog, .strip')) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); });
+renderSets(); renderFilters(); applyFilters(); select(0);
+</script>
+</body>
+</html>

@@ -39,7 +39,7 @@
 - **Videos:** 9 × MP4 at `storage/v1/object/public/setup-videos/…`, 1.1–6.9 MB each, **37.0 MB total**. No WebM/HLS and no resolution variants.
   - `cache-control`: 4 are `public, max-age=31536000` (View, The Lounge, The Boardroom, The Study); 5 are **`no-cache`** (Aura, Delegate, Dunkin, Amber, Inner Space).
 - **Posters:** 9 × JPEG via the render transform at `width=1280&height=720&quality=80`, 89–173 KB.
-- **Photos:** 27 originals (JPEG, 20.3 MB total, max 2.1 MB). The page serves render-transform variants at 640/1080/1600w (JPEG only, no AVIF/WebP), averaging 149 KB at 1600w.
+- **Photos:** 27 originals (JPEG, 20.3 MB total, max 2.1 MB). The page serves render-transform variants at 640/1080/1600w. The render endpoint negotiates format: browsers sending `Accept: image/webp` get **WebP** (1920w View: 104 KB vs 196 KB JPEG); no AVIF. *(Correction 2026-12-01: an earlier version said "JPEG only" because the audit script sent `Accept: */*`.)* JPEG averages 149 KB at 1600w.
   - 🟡 Delegate's API `images[0]` points to a `.png` (2.3 MB) while `media[1]` is `.jpg`. The page uses `media`.
 - **Gallery UI:** per set "Show video" plus "Show photo 2/3/4". Only 2 of the 3 photos are in the DOM initially.
 - **Other:** logo PNG 1200×867 (41 KB) shown at 66×48; `hero-1-1920.webp` (86 KB) is preloaded but **unused** on this page (console warning).
