@@ -25,7 +25,7 @@ export function MediaControls({ count, photo, playing, hasVideo, onStep, onPhoto
         <span aria-hidden="true">›</span>
       </button>
       {hasVideo && (
-        <button type="button" className="pill" aria-pressed={playing} onClick={onTogglePlay}>
+        <button type="button" className="pill" onClick={onTogglePlay}>
           {playing ? 'Pause video' : 'Play video'}
         </button>
       )}

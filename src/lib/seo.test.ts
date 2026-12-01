@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { STUDIOS } from '@/data/studios';
-import { buildJsonLd, buildMetadata } from './seo';
+import { buildJsonLd, buildMetadata, jsonLdScript } from './seo';
 
 describe('buildMetadata', () => {
   it('describes the studios index with a canonical /studios URL', () => {
@@ -24,5 +24,19 @@ describe('buildJsonLd', () => {
     expect(list.itemListElement).toHaveLength(9);
     expect(ld['@graph'].filter((n: { '@type': string }) => n['@type'] === 'LocalBusiness')).toHaveLength(3);
     expect(JSON.stringify(ld)).not.toMatch(/price|AED/i);
+  });
+});
+
+describe('jsonLdScript', () => {
+  it('escapes "<" so data can never close the script tag', () => {
+    const out = jsonLdScript({ a: '</script>' });
+    expect(out).toContain('\\u003c/script>');
+    expect(out).not.toContain('</script>');
+  });
+});
+
+describe('View canonical', () => {
+  it('canonicalises /studios/view to /studios (same content)', () => {
+    expect(buildMetadata(STUDIOS[0]).alternates?.canonical).toBe('/studios');
   });
 });

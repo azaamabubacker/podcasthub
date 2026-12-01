@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { STUDIOS } from '@/data/studios';
 import { StudiosPage } from '@/components/studios/StudiosPage';
 import { findSetIndex } from '@/lib/studios/photos';
-import { buildJsonLd, buildMetadata } from '@/lib/seo';
+import { buildJsonLd, buildMetadata, jsonLdScript } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -23,7 +23,7 @@ export default async function Page({ params }: PageProps<'/studios/[slug]'>) {
   return (
     <>
       <StudiosPage initialIndex={i} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(buildJsonLd()) }} />
     </>
   );
 }

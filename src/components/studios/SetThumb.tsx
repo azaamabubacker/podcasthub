@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import type { StudioSet } from '@/types/studio';
 import { LOCATIONS } from '@/data/locations';
 
@@ -15,6 +16,7 @@ interface Props {
 
 export function SetThumb({ set, index, selected, dim, onSelect }: Props) {
   const loc = LOCATIONS[set.locationId];
+  const [failed, setFailed] = useState(false);
   return (
     <li className="set-item">
       <Link
@@ -31,7 +33,13 @@ export function SetThumb({ set, index, selected, dim, onSelect }: Props) {
         }}
       >
         <span className="set-thumb-img">
-          <Image src={set.images[0].src} alt="" fill sizes="(max-width: 759px) 34vw, 12vw" loading={index < 5 ? 'eager' : 'lazy'} />
+          {failed ? (
+            <span className="set-thumb-fallback" aria-hidden="true">
+              {set.name}
+            </span>
+          ) : (
+            <Image src={set.images[0].src} alt="" fill sizes="(max-width: 759px) 34vw, 12vw" loading={index < 5 ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
+          )}
         </span>
         <span className="set-thumb-name">
           {set.name}

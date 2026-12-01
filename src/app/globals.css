@@ -313,6 +313,17 @@ body {
   .set-thumb-img img {
     object-fit: cover;
   }
+  .set-thumb-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--color-text-2);
+    background: var(--color-surface);
+  }
   .set-thumb-name {
     display: block;
     padding: 6px 8px 7px;

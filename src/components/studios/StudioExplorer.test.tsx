@@ -48,7 +48,6 @@ describe('StudioExplorer', () => {
     const { container } = render(<StudiosPage initialIndex={0} />);
     expect(container.querySelector('video')).toBeNull();
     const play = screen.getByRole('button', { name: 'Play video' });
-    expect(play).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(play);
     const video = container.querySelector('video')!;
     expect(video).not.toBeNull();
@@ -56,7 +55,7 @@ describe('StudioExplorer', () => {
     expect(video.loop).toBe(true);
     expect(video.getAttribute('playsinline')).not.toBeNull();
     expect(video.src).toContain('/storage/v1/object/public/setup-videos/view-loop-720.mp4');
-    expect(screen.getByRole('button', { name: 'Pause video' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Pause video' })).toBeInTheDocument();
     await userEvent.click(thumb(/^Aura/));
     expect(container.querySelector('video')).toBeNull();
   });
@@ -104,5 +103,21 @@ describe('StudioExplorer', () => {
     thumb(/^Aura/).focus();
     await userEvent.keyboard('{ArrowRight}');
     expect(dots()[1]).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('thumbnail image failure shows the set name placeholder', () => {
+    render(<StudiosPage initialIndex={0} />);
+    const aura = thumb(/^Aura/);
+    act(() => fireEvent.error(aura.querySelector('img')!));
+    expect(aura.querySelector('img')).toBeNull();
+    expect(aura.querySelector('.set-thumb-fallback')).toHaveTextContent('Aura');
+  });
+
+  it('Play toggle is a plain button whose label states the action', async () => {
+    render(<StudiosPage initialIndex={0} />);
+    const play = screen.getByRole('button', { name: 'Play video' });
+    expect(play).not.toHaveAttribute('aria-pressed');
+    await userEvent.click(play);
+    expect(screen.getByRole('button', { name: 'Pause video' })).not.toHaveAttribute('aria-pressed');
   });
 });
