@@ -22,7 +22,6 @@ export function SetThumb({ set, index, selected, dim, onSelect }: Props) {
         scroll={false}
         className="set-thumb"
         aria-current={selected ? 'true' : undefined}
-        aria-label={`${set.name}, ${loc.label}, ${set.capacity.label}`}
         data-dim={dim ? 'true' : undefined}
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -33,8 +32,11 @@ export function SetThumb({ set, index, selected, dim, onSelect }: Props) {
         <span className="set-thumb-img">
           <Image src={set.images[0].src} alt="" fill sizes="(max-width: 759px) 34vw, 12vw" loading={index < 5 ? 'eager' : 'lazy'} />
         </span>
-        <span className="set-thumb-name">{set.name}</span>
-        <span className="set-thumb-meta">
+        <span className="set-thumb-name">
+          {set.name}
+          <span className="sr-only">{`, ${loc.label}, ${set.capacity.label}`}</span>
+        </span>
+        <span className="set-thumb-meta" aria-hidden="true">
           {loc.shortName} · {set.capacity.label.replace(/ guests?$/, '')}
         </span>
       </Link>

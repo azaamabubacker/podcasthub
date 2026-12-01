@@ -17,7 +17,7 @@ describe('StudioExplorer', () => {
     const links = within(strip()).getAllByRole('link');
     expect(links).toHaveLength(9);
     expect(links[7]).toHaveAttribute('href', '/studios/the-study');
-    expect(links[7]).toHaveAccessibleName('The Study, Studio Republik, SZR, 1 guest');
+    expect(links[7]).toHaveAccessibleName(/^The Study ?, Studio Republik, SZR, 1 guest$/);
     expect(links[0]).toHaveAttribute('aria-current', 'true');
   });
 

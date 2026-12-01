@@ -28,9 +28,13 @@ body {
 
 /* Reflow exception (spec §8): very short or zoomed viewports scroll normally */
 @media (max-height: 500px) {
-  html,
-  body {
+  html {
+    height: auto;
     overflow: auto;
+  }
+  body {
+    height: auto;
+    overflow: visible;
   }
 }
 
@@ -103,5 +107,366 @@ body {
   }
   .skip-link:focus {
     top: 12px;
+  }
+}
+
+/* ---------- One-screen layout (spec §5.1, prototype docs/phase-2/approved-prototype.html) ---------- */
+@layer components {
+  .app-shell {
+    --pad: clamp(16px, 4vw, 48px);
+    position: relative;
+    isolation: isolate;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+  .app-shell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(10 12 19 / 0.94) 0%, rgb(10 12 19 / 0.82) 26%, rgb(10 12 19 / 0.25) 52%, rgb(10 12 19 / 0) 70%),
+      linear-gradient(0deg, rgb(10 12 19 / 0.96) 0%, rgb(10 12 19 / 0.6) 16%, rgb(10 12 19 / 0) 34%),
+      linear-gradient(180deg, rgb(10 12 19 / 0.7), rgb(10 12 19 / 0) 14%);
+  }
+
+  /* Backdrop */
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: #05070c;
+  }
+  .backdrop-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .backdrop-img.is-on {
+    opacity: 1;
+  }
+  .backdrop-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-card);
+    color: var(--color-text-2);
+    font-family: var(--font-display);
+    font-size: 28px;
+  }
+
+  /* Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) 1fr;
+    align-items: center;
+    padding: 0 var(--pad);
+    min-height: 0;
+  }
+  .info {
+    min-height: 0;
+  }
+  .set-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
+  .media-controls {
+    justify-self: end;
+    align-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .round-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    background: rgb(10 12 19 / 0.55);
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 0 0 1px rgb(253 254 254 / 0.28);
+  }
+  .dots {
+    display: flex;
+    gap: 2px;
+  }
+  .dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+  }
+  .dot::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 9px;
+    transform: translate(-50%, -50%);
+    background: rgb(253 254 254 / 0.45);
+    transition: width 0.2s;
+  }
+  .dot[aria-current='true']::before {
+    width: 22px;
+    background: #fff;
+  }
+
+  /* Strip */
+  .strip {
+    position: relative;
+    min-width: 0;
+    padding: 0 var(--pad) max(16px, env(safe-area-inset-bottom));
+  }
+  .filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--color-text-2);
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 16px;
+    background: rgb(10 12 19 / 0.6);
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .tabs button {
+    min-height: 32px;
+    border-radius: 13px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--color-text-2);
+    white-space: nowrap;
+  }
+  .tabs button[aria-pressed='true'] {
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  }
+  .filters-count {
+    margin-left: auto;
+  }
+  .filters-reset {
+    min-height: 32px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+  .set-list {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .set-thumb {
+    position: relative;
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-card);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .set-thumb-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+  }
+  .set-thumb-img img {
+    object-fit: cover;
+  }
+  .set-thumb-name {
+    display: block;
+    padding: 6px 8px 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .set-thumb-meta {
+    display: block;
+    margin-top: -5px;
+    padding: 0 8px 7px;
+    font-size: 10.5px;
+    color: var(--color-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .set-thumb[aria-current='true'] {
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+    transform: translateY(-3px);
+  }
+  .set-thumb[data-dim='true'] {
+    opacity: 0.28;
+  }
+  .set-thumb:hover,
+  .set-thumb:focus-visible {
+    opacity: 1;
+  }
+
+  /* Dialog */
+  .details-dialog {
+    max-width: min(560px, 92vw);
+    margin: auto;
+    border: 0;
+    border-radius: 20px;
+    background: var(--color-card);
+    color: var(--color-text);
+    padding: 24px;
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  }
+  .details-dialog::backdrop {
+    background: rgb(5 7 12 / 0.7);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Short desktop */
+  @media (min-width: 760px) and (max-height: 760px) {
+    .set-desc {
+      -webkit-line-clamp: 2;
+    }
+    .set-chips {
+      display: none;
+    }
+    .set-thumb-img {
+      aspect-ratio: 16 / 8;
+    }
+  }
+
+  /* Mobile: image band on top, info, one swipeable row of sets */
+  @media (max-width: 759px) {
+    .app-shell {
+      --band: 46dvh;
+    }
+    .app-shell::after {
+      background:
+        linear-gradient(0deg, var(--color-bg) 0%, var(--color-bg) 46%, rgb(10 12 19 / 0.55) 62%, rgb(10 12 19 / 0) 78%),
+        linear-gradient(180deg, rgb(10 12 19 / 0.75), rgb(10 12 19 / 0) 16%);
+    }
+    /* next/image sets inline height:100%, so size the container, not the img */
+    .backdrop {
+      bottom: auto;
+      height: var(--band);
+    }
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      align-items: end;
+      padding: 0 16px;
+    }
+    .media-controls {
+      grid-row: 1;
+      justify-self: center;
+      margin: 0 0 12px;
+    }
+    .info {
+      grid-row: 2;
+    }
+    .set-desc {
+      -webkit-line-clamp: 2;
+      margin-bottom: 10px;
+    }
+    .strip {
+      padding: 0 16px max(12px, env(safe-area-inset-bottom));
+    }
+    .strip::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      width: 36px;
+      height: calc(100% - 60px);
+      background: linear-gradient(90deg, rgb(10 12 19 / 0), var(--color-bg));
+      pointer-events: none;
+    }
+    .filters {
+      gap: 6px;
+      margin: 12px 0 8px;
+    }
+    .filters-label,
+    .filters-count {
+      display: none;
+    }
+    .tabs button {
+      padding: 6px 9px;
+      font-size: 11.5px;
+    }
+    .set-list {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      margin: 0 -16px;
+      padding: 4px 16px 6px;
+      scrollbar-width: none;
+    }
+    .set-list::-webkit-scrollbar {
+      display: none;
+    }
+    .set-item {
+      flex: 0 0 calc((100vw - 48px) / 3.3);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+    .set-thumb-img {
+      aspect-ratio: 4 / 3;
+    }
+    .set-thumb-name {
+      font-size: 11.5px;
+      padding: 5px 7px 6px;
+    }
+    .set-thumb-meta {
+      display: none;
+    }
+  }
+  @media (max-width: 759px) and (max-height: 760px) {
+    .app-shell {
+      --band: 40dvh;
+    }
+    .set-thumb-img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (max-width: 759px) and (max-height: 680px) {
+    .set-desc {
+      display: none;
+    }
+  }
+
+  /* Reflow fallback (spec §8) */
+  @media (max-height: 500px) {
+    .app-shell {
+      height: auto;
+      min-height: 100dvh;
+    }
+    .stage {
+      min-height: auto;
+      padding-block: 16px;
+    }
   }
 }

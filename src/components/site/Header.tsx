@@ -31,8 +31,8 @@ export function Header() {
       <a href="https://podcasthub.ae/ar" lang="ar" className="pill">
         عربي
       </a>
-      <a href={booking.homeHref()} target="_blank" rel="noopener" className="cta px-[18px] py-[9px]" aria-label="Book Now on booking.podcasthub.ae (opens in new tab)">
-        Book Now
+      <a href={booking.homeHref()} target="_blank" rel="noopener" className="cta px-[18px] py-[9px]">
+        Book Now<span className="sr-only"> (opens booking.podcasthub.ae in a new tab)</span>
       </a>
     </header>
   );

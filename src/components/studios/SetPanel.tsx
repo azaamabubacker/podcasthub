@@ -51,9 +51,8 @@ export function SetPanel({ set, index }: { set: StudioSet; index: number }) {
           target="_blank"
           rel="noopener"
           className="cta flex-1 px-[22px] py-3 md:flex-none"
-          aria-label={`Book ${set.name} on booking.podcasthub.ae (opens in new tab)`}
         >
-          Book this set <span aria-hidden="true">↗</span>
+          Book this set<span className="sr-only">: {set.name} (opens booking.podcasthub.ae in a new tab)</span> <span aria-hidden="true">↗</span>
         </a>
         <button type="button" className="pill px-4" data-details={set.slug}>
           Details

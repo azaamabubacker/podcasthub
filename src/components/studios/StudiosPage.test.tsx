@@ -14,7 +14,7 @@ describe('StudiosPage (server render)', () => {
   it('links the visible set to its own booking page with a descriptive name', () => {
     render(<StudiosPage initialIndex={7} />);
     const study = document.getElementById('set-the-study')!;
-    const cta = within(study).getByRole('link', { name: 'Book The Study on booking.podcasthub.ae (opens in new tab)' });
+    const cta = within(study).getByRole('link', { name: /^Book this set ?: The Study \(opens booking\.podcasthub\.ae in a new tab\)$/ });
     expect(cta).toHaveAttribute('href', 'https://booking.podcasthub.ae/set?setup=6ad0f71b-3f42-4901-80e6-a4c3b8363c2f');
     expect(cta).toHaveAttribute('target', '_blank');
   });
