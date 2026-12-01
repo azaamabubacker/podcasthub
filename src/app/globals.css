@@ -129,7 +129,8 @@ body {
     z-index: -1;
     pointer-events: none;
     background:
-      linear-gradient(90deg, rgb(10 12 19 / 0.94) 0%, rgb(10 12 19 / 0.82) 26%, rgb(10 12 19 / 0.25) 52%, rgb(10 12 19 / 0) 70%),
+      /* text column (≤ 568px) must stay ≥ 97% dark for AA over bright photos (tests/e2e/contrast.spec.ts) */
+      linear-gradient(90deg, rgb(10 12 19 / 0.97) 0%, rgb(10 12 19 / 0.97) min(600px, 44%), rgb(10 12 19 / 0.45) min(760px, 58%), rgb(10 12 19 / 0) min(980px, 72%)),
       linear-gradient(0deg, rgb(10 12 19 / 0.96) 0%, rgb(10 12 19 / 0.6) 16%, rgb(10 12 19 / 0) 34%),
       linear-gradient(180deg, rgb(10 12 19 / 0.7), rgb(10 12 19 / 0) 14%);
   }
@@ -409,7 +410,7 @@ body {
     }
     .app-shell::after {
       background:
-        linear-gradient(0deg, var(--color-bg) 0%, var(--color-bg) 46%, rgb(10 12 19 / 0.55) 62%, rgb(10 12 19 / 0) 78%),
+        linear-gradient(0deg, var(--color-bg) 0%, var(--color-bg) calc(100% - var(--band) + 24px), rgb(10 12 19 / 0.55) calc(100% - var(--band) + 90px), rgb(10 12 19 / 0) calc(100% - var(--band) + 180px)),
         linear-gradient(180deg, rgb(10 12 19 / 0.75), rgb(10 12 19 / 0) 16%);
     }
     /* next/image sets inline height:100%, so size the container, not the img */
