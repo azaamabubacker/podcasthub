@@ -1,0 +1,5 @@
+node_modules/
+.next/
+audit/out/
+.DS_Store
+.claude/settings.local.json

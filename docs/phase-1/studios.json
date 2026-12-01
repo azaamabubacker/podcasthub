@@ -1,0 +1,376 @@
+{
+  "source": "https://podcasthub.ae/studios + public Supabase REST /setups (as fetched by the page)",
+  "capturedAt": "2026-12-01T17:37:23.212Z",
+  "studios": [
+    {
+      "id": "0965e593-9c90-47da-be65-a3e1a05235f0",
+      "slug": "view",
+      "name": "View",
+      "pagePosition": 1,
+      "apiSortOrder": 5,
+      "venue": "View",
+      "location": {
+        "label": "S TOWER, MEDIA CITY",
+        "name": "S Tower, Media City",
+        "address": "S Tower (Sobha Tower), Dubai Media City, Dubai, UAE",
+        "id": "012c6e6d-dc4c-4def-a074-5a85c54252d0"
+      },
+      "capacity": {
+        "max": 2,
+        "label": "1–2 guests",
+        "labelMatchesApi": true
+      },
+      "tagline": "BRIGHT & CINEMATIC",
+      "description": "Our flagship setup. A skyline-framed serene set built for intimate, personal conversations with natural light and an unobstructed view over Dubai Media City. Perfect for reflective interviews, personal storytelling, and cinematic founder portraits.",
+      "features": [
+        "Skyline View",
+        "Natural Light",
+        "Multi-Cam"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/view-loop-720.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/view-loop-720.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/view-1.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/view-1.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/view-2.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/view-3.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=0965e593-9c90-47da-be65-a3e1a05235f0",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "3559ca3d-5e5d-41d9-afc7-00ebfcc39c35",
+      "slug": "aura",
+      "name": "Aura",
+      "pagePosition": 2,
+      "apiSortOrder": 10,
+      "venue": "Aura&Delegate",
+      "location": {
+        "label": "S TOWER, MEDIA CITY",
+        "name": "S Tower, Media City",
+        "address": "S Tower (Sobha Tower), Dubai Media City, Dubai, UAE",
+        "id": "012c6e6d-dc4c-4def-a074-5a85c54252d0"
+      },
+      "capacity": {
+        "max": 5,
+        "label": "1–5 guests",
+        "labelMatchesApi": true
+      },
+      "tagline": "GOLDEN & CINEMATIC",
+      "description": "A warm, sophisticated lounge anchored by a sculptural backlit ring on a stone feature wall. Designed for panels, in-depth interviews, and brand storytelling that needs to feel premium without being clinical.",
+      "features": [
+        "Statement Lighting",
+        "Multi-Cam",
+        "Broadcast Audio"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778708788407491000-NDYwMg.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778708788407491000-NDYwMg.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778708792093314000-NDYwMg.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778708792093314000-NDYwMg.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778708793109594000-NDYwMg.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778708795058734000-NDYwMg.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=3559ca3d-5e5d-41d9-afc7-00ebfcc39c35",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "8031e34a-4779-4e15-8e54-a45126d11bc6",
+      "slug": "delegate",
+      "name": "Delegate",
+      "pagePosition": 3,
+      "apiSortOrder": 20,
+      "venue": "Aura&Delegate",
+      "location": {
+        "label": "S TOWER, MEDIA CITY",
+        "name": "S Tower, Media City",
+        "address": "S Tower (Sobha Tower), Dubai Media City, Dubai, UAE",
+        "id": "012c6e6d-dc4c-4def-a074-5a85c54252d0"
+      },
+      "capacity": {
+        "max": 4,
+        "label": "1–4 guests",
+        "labelMatchesApi": true
+      },
+      "tagline": "CORPORATE & PREMIUM",
+      "description": "An executive boardroom configuration with four-seat capacity and an individual mic on every chair. Ideal for leadership discussions, panel interviews, and corporate roundtables that demand authority on camera.",
+      "features": [
+        "4-Seat Boardroom",
+        "Pro Mics",
+        "Cinematic Audio"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778709826335939000-MTU3ND.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778709826335939000-MTU3ND.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709827972718000-MTU3ND.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709827972718000-MTU3ND.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709828886931000-MTU3ND.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709829616871000-MTU3ND.jpg"
+        ],
+        "imagesFieldDiffers": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709827972718000-MTU3ND.png",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709828886931000-MTU3ND.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709829616871000-MTU3ND.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=8031e34a-4779-4e15-8e54-a45126d11bc6",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "b0ef5b8d-8ee2-433c-aa4b-41b36212850a",
+      "slug": "the-lounge",
+      "name": "The Lounge",
+      "pagePosition": 4,
+      "apiSortOrder": 25,
+      "venue": "Studio Republik",
+      "location": {
+        "label": "STUDIO REPUBLIK, SZR",
+        "name": "Studio Republik, SZR",
+        "address": "Exit 41, Eiffel Building 1, Sheikh Zayed Road, Umm Al Sheif, Dubai, UAE",
+        "id": "95a26318-0542-4205-b63b-4023d08208a1"
+      },
+      "capacity": {
+        "max": 2,
+        "label": "1–2 guests",
+        "labelMatchesApi": true
+      },
+      "tagline": "SOFT & CONVERSATIONAL",
+      "description": "Two white bouclé armchairs set against a black console with warm under-lit shelving and a single gold sculpture, the most relaxed set at Studio Republik on Sheikh Zayed Road. Designed for two-person conversations that should feel unhurried: founder chats, guest interviews, and long-form episodes where the room does the disarming for you.",
+      "features": [
+        "Twin Armchairs",
+        "Warm Under-Lighting",
+        "Pro Audio"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-lounge/loop.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-lounge/loop.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-lounge/01.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-lounge/01.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-lounge/02.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-lounge/03.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=b0ef5b8d-8ee2-433c-aa4b-41b36212850a",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "9a22b5fe-f6f8-4cd0-a4e2-29dd8474f186",
+      "slug": "podcasthub-x-dunkin",
+      "name": "PodcastHub x Dunkin",
+      "pagePosition": 5,
+      "apiSortOrder": 30,
+      "venue": "Dunkin",
+      "location": {
+        "label": "SKY TOWER, DIFC",
+        "name": "Sky Tower, DIFC",
+        "address": "Sky Tower, DIFC, Dubai, UAE",
+        "id": "aa5aa447-e68c-4fe8-baf2-fa09c54006a2"
+      },
+      "capacity": {
+        "max": 2,
+        "label": "1–2 guests",
+        "labelMatchesApi": true
+      },
+      "tagline": null,
+      "description": null,
+      "features": [],
+      "copyStatus": "MISSING-ON-PAGE",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778709837065257000-MTU3ND.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778709837065257000-MTU3ND.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778709839114848000-MTU3ND.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709839114848000-MTU3ND.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709840464129000-MTU3ND.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778709841125303000-MTU3ND.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=9a22b5fe-f6f8-4cd0-a4e2-29dd8474f186",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "ce5abca3-18f3-4be0-a2b1-7cdc22ecc7cb",
+      "slug": "the-boardroom",
+      "name": "The Boardroom",
+      "pagePosition": 6,
+      "apiSortOrder": 35,
+      "venue": "Studio Republik",
+      "location": {
+        "label": "STUDIO REPUBLIK, SZR",
+        "name": "Studio Republik, SZR",
+        "address": "Exit 41, Eiffel Building 1, Sheikh Zayed Road, Umm Al Sheif, Dubai, UAE",
+        "id": "95a26318-0542-4205-b63b-4023d08208a1"
+      },
+      "capacity": {
+        "max": 2,
+        "label": "1–2 guests",
+        "labelMatchesApi": true
+      },
+      "tagline": "EXECUTIVE & COMPOSED",
+      "description": "Two cream leather executive chairs face each other across a walnut table, framed by dark acoustic panelling and a boom mic on each side. The most formal set at Studio Republik on Sheikh Zayed Road, made for leadership two-handers, investor conversations, and corporate interviews that need to read as authoritative the moment the frame opens.",
+      "features": [
+        "2-Seat Table",
+        "Dual Boom Mics",
+        "Acoustic Panels"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-boardroom/loop.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-boardroom/loop.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-boardroom/01.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-boardroom/01.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-boardroom/02.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-boardroom/03.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=ce5abca3-18f3-4be0-a2b1-7cdc22ecc7cb",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "00ee5ef6-fb8b-49d4-84a0-0a656b9e5228",
+      "slug": "amber",
+      "name": "Amber",
+      "pagePosition": 7,
+      "apiSortOrder": 40,
+      "venue": "Aura&Delegate",
+      "location": {
+        "label": "S TOWER, MEDIA CITY",
+        "name": "S Tower, Media City",
+        "address": "S Tower (Sobha Tower), Dubai Media City, Dubai, UAE",
+        "id": "012c6e6d-dc4c-4def-a074-5a85c54252d0"
+      },
+      "capacity": {
+        "max": 2,
+        "label": "1–2 guests",
+        "labelMatchesApi": true
+      },
+      "tagline": "WARM & EDITORIAL",
+      "description": "A golden-toned intimate setting with twin armchairs and articulated task lighting. Designed for two-person conversations that benefit from cinematic warmth, founder portraits, brand interviews, and longform storytelling.",
+      "features": [
+        "Twin-Camera",
+        "Warm Lighting",
+        "Pro Audio"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778785992-amber-video.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778785992-amber-video.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-amber-1.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778785992-amber-1.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778785992-amber-2.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778785992-amber-3.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=00ee5ef6-fb8b-49d4-84a0-0a656b9e5228",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "6ad0f71b-3f42-4901-80e6-a4c3b8363c2f",
+      "slug": "the-study",
+      "name": "The Study",
+      "pagePosition": 8,
+      "apiSortOrder": 45,
+      "venue": "Studio Republik",
+      "location": {
+        "label": "STUDIO REPUBLIK, SZR",
+        "name": "Studio Republik, SZR",
+        "address": "Exit 41, Eiffel Building 1, Sheikh Zayed Road, Umm Al Sheif, Dubai, UAE",
+        "id": "95a26318-0542-4205-b63b-4023d08208a1"
+      },
+      "capacity": {
+        "max": 1,
+        "label": "1 guest",
+        "labelMatchesApi": true
+      },
+      "tagline": "LITERARY & INTIMATE",
+      "description": "A single cognac tufted leather wing chair beneath a warm floor lamp, backed by a styled bookshelf, our quietest set at Studio Republik on Sheikh Zayed Road. Built for one voice: thought-leadership monologues, audiobook-style reads, and solo episodes where the room should feel like a private study rather than a stage.",
+      "features": [
+        "Solo Seat",
+        "Styled Bookshelf",
+        "Pro Mic"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-study/loop.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/studio-republik/the-study/loop.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/studio-republik/the-study/01.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-study/01.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-study/02.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/studio-republik/the-study/03.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=6ad0f71b-3f42-4901-80e6-a4c3b8363c2f",
+        "setupIdMatchesApiId": true
+      }
+    },
+    {
+      "id": "c957669c-955f-4b11-95aa-eac5d606246b",
+      "slug": "inner-space",
+      "name": "Inner Space",
+      "pagePosition": 9,
+      "apiSortOrder": 50,
+      "venue": "Aura&Delegate",
+      "location": {
+        "label": "S TOWER, MEDIA CITY",
+        "name": "S Tower, Media City",
+        "address": "S Tower (Sobha Tower), Dubai Media City, Dubai, UAE",
+        "id": "012c6e6d-dc4c-4def-a074-5a85c54252d0"
+      },
+      "capacity": {
+        "max": 1,
+        "label": "1 guest",
+        "labelMatchesApi": true
+      },
+      "tagline": "SOLO & FOCUSED",
+      "description": "A monologue-style solo studio with a single executive seat, pro broadcast mic, and warm walnut backdrop. Distraction-free and intentionally minimal, built for thought-leadership monologues, voiceover work, and solo creator content.",
+      "features": [
+        "Solo Seat",
+        "Pro Mic",
+        "Editorial"
+      ],
+      "copyStatus": "verified-on-page",
+      "media": {
+        "video": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778785992-inner-video.mp4",
+        "videoRendered": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-videos/1778785992-inner-video.mp4",
+        "poster": "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/render/image/public/setup-images/1778785992-inner-1.jpg?width=1280&height=720&quality=80&resize=cover",
+        "images": [
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778785992-inner-1.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778785992-inner-2.jpg",
+          "https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/setup-images/1778785992-inner-3.jpg"
+        ]
+      },
+      "booking": {
+        "url": "https://booking.podcasthub.ae/set?setup=c957669c-955f-4b11-95aa-eac5d606246b",
+        "setupIdMatchesApiId": true
+      }
+    }
+  ]
+}
