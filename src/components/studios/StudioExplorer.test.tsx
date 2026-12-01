@@ -89,6 +89,13 @@ describe('StudioExplorer', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Video unavailable');
   });
 
+  it('shows the video failure to sighted users, not only to screen readers', async () => {
+    const { container } = render(<StudiosPage initialIndex={0} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Play video' }));
+    act(() => fireEvent.error(container.querySelector('video')!));
+    expect(screen.getByRole('status')).not.toHaveClass('sr-only');
+  });
+
   it('changes photo with arrow keys, except while focus is in the strip', async () => {
     render(<StudiosPage initialIndex={0} />);
     const dots = () => screen.getAllByRole('button', { name: /^Photo \d of 3$/ });

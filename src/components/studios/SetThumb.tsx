@@ -20,6 +20,7 @@ export function SetThumb({ set, index, selected, dim, onSelect }: Props) {
       <Link
         href={index === 0 ? '/studios' : `/studios/${set.slug}`}
         scroll={false}
+        prefetch={false}
         className="set-thumb"
         aria-current={selected ? 'true' : undefined}
         data-dim={dim ? 'true' : undefined}

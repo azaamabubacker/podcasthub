@@ -67,7 +67,7 @@ export function StudioExplorer({ initialIndex, header, panels }: Props) {
           onPhoto={st.setPhoto}
           onTogglePlay={st.togglePlay}
         />
-        <p role="status" className="sr-only">
+        <p role="status" className="media-status">
           {st.videoError ? 'Video unavailable' : ''}
         </p>
         <p className="sr-only" aria-live="polite">

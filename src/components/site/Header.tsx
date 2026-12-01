@@ -11,13 +11,13 @@ const NAV = [
 export function Header() {
   return (
     <header className="flex items-center gap-3 px-4 py-3 md:gap-6 md:px-[clamp(16px,4vw,48px)] md:py-4">
-      <Link href="/studios" className="font-display text-[18px] font-bold tracking-[-0.02em] [font-stretch:125%]" aria-label="PodcastHub studios home">
+      <Link href="/studios" prefetch={false} className="font-display text-[18px] font-bold tracking-[-0.02em] [font-stretch:125%]" aria-label="PodcastHub studios home">
         Podcast<span className="text-primary">Hub</span>
       </Link>
       <nav aria-label="Main" className="hidden gap-5 text-[13.5px] text-text-2 md:flex">
         {NAV.map((n) =>
           n.current ? (
-            <Link key={n.label} href={n.href} aria-current="page" className="text-text">
+            <Link key={n.label} href={n.href} prefetch={false} aria-current="page" className="text-text">
               {n.label}
             </Link>
           ) : (

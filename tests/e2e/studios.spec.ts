@@ -53,6 +53,15 @@ test.describe('journey', () => {
     await expect.poll(() => videoRequests.length).toBeGreaterThan(0);
   });
 
+  test('does not prefetch the other set pages on load', async ({ page }) => {
+    const prefetches: string[] = [];
+    page.on('request', (r) => (r.headers()['rsc'] === '1' || r.url().includes('_rsc=')) && prefetches.push(r.url()));
+    await page.goto('/studios');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(500);
+    expect(prefetches).toEqual([]);
+  });
+
   test('every thumbnail selects its set, updates the URL and the verified booking link', async ({ page }) => {
     await page.goto('/studios');
     const strip = page.getByRole('navigation', { name: 'All studio sets' });
