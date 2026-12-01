@@ -50,6 +50,7 @@ export function Backdrop({ set, photo, playing, preloadFirst, onVideoError }: Pr
             alt=""
             fill
             preload={preloadFirst && l.key === key && shown?.key === key}
+            fetchPriority={preloadFirst && l.key === key && shown?.key === key ? 'high' : undefined}
             sizes={SIZES}
             className={`backdrop-img ${shown?.key === l.key && !videoReady ? 'is-on' : ''}`}
             onLoad={() => onLoad(l.key, l.src)}

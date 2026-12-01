@@ -15,6 +15,8 @@ test.describe('routes', () => {
     expect(html).toMatch(/<title>[^<]*The Study[^<]*<\/title>/);
     expect(html).toContain('rel="canonical" href="https://podcasthub.ae/studios/the-study"');
     expect(html).toMatch(/<link[^>]+rel="preload"[^>]+as="image"[^>]+studio-republik\/the-study\/01\.jpg/);
+    const preload = html.match(/<link[^>]+rel="preload"[^>]+as="image"[^>]+the-study\/01\.jpg[^>]*>/)![0];
+    expect(preload).toMatch(/fetchpriority="high"/i);
   });
 
   test('/studios defaults to View', async ({ request }) => {
