@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Tokens from booking.podcasthub.ae (spec §6) */
+@theme {
+  --color-bg: #0a0c13;
+  --color-card: #171b25;
+  --color-surface: #222838;
+  --color-line: #262b38;
+  --color-line-strong: #3a4150;
+  --color-text: #fdfefe;
+  --color-text-2: #c3c7d1;
+  --color-primary: #74a3e4;
+  --color-highlight: #f5b82e;
+  --color-cta-from: #1a8bf5;
+  --color-cta-to: #0066d6;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), system-ui, sans-serif;
+  --breakpoint-md: 47.5rem; /* 760px */
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Reflow exception (spec §8): very short or zoomed viewports scroll normally */
+@media (max-height: 500px) {
+  html,
+  body {
+    overflow: auto;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-highlight);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

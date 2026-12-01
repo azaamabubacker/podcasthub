@@ -4,3 +4,13 @@ audit/out/
 .DS_Store
 .claude/settings.local.json
 .superpowers/
+# next app
+/.next/
+/out/
+/coverage
+/test-results
+/playwright-report
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel
