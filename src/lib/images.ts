@@ -20,3 +20,9 @@ export const HERO_SIZES_DESKTOP = 'max(100vw, 178dvh)';
 export function heroSizesMobile(short: boolean): string {
   return short ? '72dvh' : '82dvh';
 }
+
+const OBJECT_BASE = 'https://rzquckrxhsmgpddzokzj.supabase.co/storage/v1/object/public/';
+/** Direct (untransformed) storage URL — used for video files. */
+export function objectUrl(path: string): string {
+  return `${OBJECT_BASE}${path}`;
+}

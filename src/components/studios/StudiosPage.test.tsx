@@ -7,7 +7,7 @@ describe('StudiosPage (server render)', () => {
     const { container } = render(<StudiosPage initialIndex={7} />);
     const articles = container.querySelectorAll('article[id^="set-"]');
     expect(articles).toHaveLength(9);
-    const visible = [...articles].filter((a) => !a.hasAttribute('hidden')).map((a) => a.id);
+    const visible = [...articles].filter((a) => !a.closest("[hidden]")).map((a) => a.id);
     expect(visible).toEqual(['set-the-study']);
   });
 

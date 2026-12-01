@@ -6,11 +6,11 @@ import { formatHours, titleCase } from '@/lib/studios/format';
 
 const nameOf = (slug: string) => STUDIOS.find((s) => s.slug === slug)?.name ?? slug;
 
-export function SetPanel({ set, index, hidden }: { set: StudioSet; index: number; hidden: boolean }) {
+export function SetPanel({ set, index }: { set: StudioSet; index: number }) {
   const loc = LOCATIONS[set.locationId];
   const nameId = `set-${set.slug}-name`;
   return (
-    <article id={`set-${set.slug}`} aria-labelledby={nameId} hidden={hidden} className="set-panel">
+    <article id={`set-${set.slug}`} aria-labelledby={nameId} className="set-panel">
       <p className="mb-2.5 flex items-center gap-2 text-[12.5px] text-text-2">
         <span>{loc.label}</span>
         <span aria-hidden="true" className="size-1 rounded-full bg-line-strong" />
