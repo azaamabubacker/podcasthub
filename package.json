@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:contrast": "CONTRAST=1 playwright test contrast --project=chromium-desktop"
   },
   "dependencies": {
     "next": "16.4.6",

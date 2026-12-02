@@ -7,6 +7,8 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: true,
   reporter: [['list']],
+  // Pixel-sampling contrast checks load 108 CDN photos (~4 min): run with `npm run test:contrast`.
+  grepInvert: process.env.CONTRAST ? undefined : /@contrast/,
   use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
   webServer: {
     command: 'npm run build && npm run start',

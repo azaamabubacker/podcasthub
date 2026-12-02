@@ -93,11 +93,17 @@ async function measure(page: Page) {
   return results;
 }
 
+// Heavy (54 photo loads per viewport): run the two viewports one after the other.
+test.describe.configure({ mode: 'serial' });
+
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  test(`text over photos meets WCAG AA at ${vp.width}x${vp.height}`, async ({ page, browserName, isMobile }) => {
+  test(`text over photos meets WCAG AA at ${vp.width}x${vp.height} @contrast`, async ({ page, browserName, isMobile }) => {
     test.skip(browserName !== 'chromium' || !!isMobile, 'pixel sampling runs once in chromium-desktop');
     test.setTimeout(420_000);
     await page.setViewportSize(vp);
+    const badImages: string[] = [];
+    page.on('response', (r) => r.url().includes('/render/image/') && r.status() >= 400 && badImages.push(`${r.status()} ${r.url().split('/').pop()}`));
+    page.on('requestfailed', (r) => r.url().includes('/render/image/') && badImages.push(`${r.failure()?.errorText} ${r.url().split('/').pop()}`));
     await page.goto('/studios');
     const failures: string[] = [];
     let worst = Infinity;
@@ -105,7 +111,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       await page.getByRole('navigation', { name: 'All studio sets' }).getByRole('link', { name: new RegExp(`^${s.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} ?,`) }).click();
       for (let ph = 1; ph <= 3; ph++) {
         await page.getByRole('button', { name: `Photo ${ph} of 3` }).click();
-        await waitForHero(page);
+        await waitForHero(page).catch((e) => {
+          throw new Error(`hero did not settle for ${s.name} photo ${ph}; image errors: ${JSON.stringify(badImages.slice(-5))}\n${e}`);
+        });
         for (const r of await measure(page)) {
           worst = Math.min(worst, r.ratio);
           if (r.ratio < r.min) failures.push(`${s.name} photo ${ph}: "${r.text}" ${r.ratio.toFixed(2)} < ${r.min}`);
