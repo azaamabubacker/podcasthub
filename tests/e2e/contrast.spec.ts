@@ -57,7 +57,7 @@ async function waitForHero(page: Page) {
   await page.waitForFunction(() => {
     const img = document.querySelector<HTMLImageElement>('.backdrop img.is-on');
     return !!img && img.complete && img.naturalWidth > 0 && document.querySelectorAll('.backdrop img').length === 1;
-  });
+  }, undefined, { timeout: 30_000 }); // a slow CDN response fails this photo clearly instead of hanging the run
   await page.waitForTimeout(500); // cross-fade
 }
 
@@ -74,7 +74,10 @@ async function measure(page: Page) {
       });
   });
   await page.addStyleTag({ content: '.info, .media-controls, .strip, header { visibility: hidden !important }' });
-  const shot = decodePng(await page.screenshot());
+  // Only the region containing text is needed; smaller captures keep 27 iterations fast.
+  const right = Math.ceil(Math.max(...blocks.map((b) => b.x + b.w)));
+  const vp = page.viewportSize()!;
+  const shot = decodePng(await page.screenshot({ clip: { x: 0, y: 0, width: Math.min(vp.width, right + 2), height: vp.height }, animations: 'disabled' }));
   await page.addStyleTag({ content: '.info, .media-controls, .strip, header { visibility: visible !important }' });
   const results = [];
   for (const b of blocks) {
@@ -93,7 +96,7 @@ async function measure(page: Page) {
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   test(`text over photos meets WCAG AA at ${vp.width}x${vp.height}`, async ({ page, browserName, isMobile }) => {
     test.skip(browserName !== 'chromium' || !!isMobile, 'pixel sampling runs once in chromium-desktop');
-    test.setTimeout(180_000);
+    test.setTimeout(420_000);
     await page.setViewportSize(vp);
     await page.goto('/studios');
     const failures: string[] = [];
