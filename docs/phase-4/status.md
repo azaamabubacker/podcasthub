@@ -15,7 +15,7 @@
   - Worst case is now **7.16:1 (1440×900)** and **7.54:1 (390×844)** across all 9 sets × 3 photos.
 - **WebKit desktop project** added. The one-screen viewport sweep now runs in Chromium and WebKit desktop.
 - **Zoom reflow:** at 720×450 (the equivalent of 200% zoom) every control can be scrolled to: Book, Details, Play, Next, 9 filters and 9 thumbnails.
-- **WebKit-safe image `sizes`:** a media condition plus `vh` instead of `max()`/`dvh`.
+- **Image `sizes`** rewritten as a media condition plus `vh` (most widely supported syntax). The WebKit-desktop sharpness failure turned out to be the 2×-screen vs 1440 px source limit, not `sizes` support. Both browsers pick the largest candidate, and the check now accounts for that.
 
 ## Discovery decisions (REQUIRMENTS §4 Phase 4 "consider … if justified")
 - **Feature filters: not added.** Features are inconsistent free text (`Pro Mic` / `Pro Mics` / `Pro Audio` / `Broadcast Audio`), so filtering on them would mislead.

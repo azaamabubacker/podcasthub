@@ -16,7 +16,7 @@ export default supabaseLoader;
 
 /**
  * Backdrop must cover the viewport with a 16:9 source: width ≥ max(vw, vh·16/9).
- * Expressed with a media condition and vh because WebKit ignores max()/dvh in `sizes`.
+ * Expressed with a media condition and vh (the most widely supported `sizes` syntax).
  */
 export const HERO_SIZES_DESKTOP = '(min-aspect-ratio: 16/9) 100vw, 178vh';
 /** Mobile band is 46dvh (40dvh on short screens) tall → width = band·16/9. */

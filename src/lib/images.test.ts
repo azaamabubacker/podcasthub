@@ -22,7 +22,7 @@ describe('supabaseLoader', () => {
 
 describe('hero sizes', () => {
   it('requests enough pixels to cover the crop', () => {
-    // Plain media conditions + vh: WebKit ignores max()/dvh inside `sizes` (Phase 4 finding).
+    // Plain media condition + vh: the most widely supported `sizes` syntax.
     expect(HERO_SIZES_DESKTOP).toBe('(min-aspect-ratio: 16/9) 100vw, 178vh');
     expect(heroSizesMobile(false)).toBe('82vh');
     expect(heroSizesMobile(true)).toBe('72vh');
