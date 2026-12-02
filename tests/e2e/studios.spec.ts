@@ -10,7 +10,7 @@ const VIEWPORTS = [
 ];
 
 test.describe('one-screen layout', () => {
-  test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || !!isMobile, 'viewport sweep runs once');
+  test.skip(({ isMobile }) => !!isMobile, 'viewport sweep runs in the desktop Chromium and WebKit projects');
   for (const vp of VIEWPORTS) {
     test(`fits ${vp.width}x${vp.height} with no scroll and no console errors`, async ({ page }) => {
       await page.setViewportSize(vp);
@@ -19,17 +19,40 @@ test.describe('one-screen layout', () => {
       await page.waitForLoadState('networkidle');
       await expectNoOverflow(page);
       await expect(page.getByRole('link', { name: /^Book this set ?: View \(/ })).toBeInViewport();
-      // The hero photo must be sharp (fetched at ≥ its rendered size) and, on mobile, confined to the top band.
+      // The hero photo must be requested at ≥ the device pixels it covers, or the largest
+      // candidate offered (sources are 1440px; hi-DPI wide screens can't be served sharper).
       const hero = await page.locator('.backdrop img.is-on').evaluate((img: HTMLImageElement) => {
         const r = img.getBoundingClientRect();
         const scale = Math.max(r.width / 16, r.height / 9); // object-fit: cover of a 16:9 source
-        return { natural: img.naturalWidth, needed: Math.round(scale * 16), height: r.height };
+        const widths = img.srcset.split(',').map((c) => parseInt(c.trim().split(' ')[1]));
+        const chosen = Number(new URL(img.currentSrc).searchParams.get('width'));
+        return { chosen, maxOffered: Math.max(...widths), neededDevicePx: Math.round(scale * 16 * devicePixelRatio), height: r.height };
       });
-      expect(hero.natural).toBeGreaterThanOrEqual(hero.needed * 0.95);
+      expect(hero.chosen).toBeGreaterThanOrEqual(Math.min(hero.neededDevicePx * 0.95, hero.maxOffered));
       if (vp.width < 760) expect(hero.height).toBeLessThanOrEqual(vp.height * 0.5);
       expect(errors).toEqual([]);
     });
   }
+
+  test('200% zoom equivalent (720x450) keeps every control reachable', async ({ page }) => {
+    await page.setViewportSize({ width: 720, height: 450 });
+    await page.goto('/studios');
+    await page.waitForLoadState('networkidle');
+    const visible = page.locator('article[id^="set-"]:visible');
+    const controls = [
+      visible.getByRole('link', { name: /^Book this set/ }),
+      visible.getByRole('button', { name: 'Details' }),
+      page.getByRole('button', { name: 'Play video' }),
+      page.getByRole('button', { name: 'Next photo' }),
+      ...(await page.getByRole('group', { name: /^Filter by/ }).getByRole('button').all()),
+      ...(await page.getByRole('navigation', { name: 'All studio sets' }).getByRole('link').all()),
+    ];
+    expect(controls.length).toBeGreaterThanOrEqual(4 + 9 + 9);
+    for (const c of controls) {
+      await c.scrollIntoViewIfNeeded();
+      await expect(c).toBeInViewport();
+    }
+  });
 
   test('very short viewports fall back to page scrolling so nothing is clipped', async ({ page }) => {
     await page.setViewportSize({ width: 900, height: 480 });

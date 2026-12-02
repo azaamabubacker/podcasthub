@@ -22,8 +22,9 @@ describe('supabaseLoader', () => {
 
 describe('hero sizes', () => {
   it('requests enough pixels to cover the crop', () => {
-    expect(HERO_SIZES_DESKTOP).toBe('max(100vw, 178dvh)');
-    expect(heroSizesMobile(false)).toBe('82dvh');
-    expect(heroSizesMobile(true)).toBe('72dvh');
+    // Plain media conditions + vh: WebKit ignores max()/dvh inside `sizes` (Phase 4 finding).
+    expect(HERO_SIZES_DESKTOP).toBe('(min-aspect-ratio: 16/9) 100vw, 178vh');
+    expect(heroSizesMobile(false)).toBe('82vh');
+    expect(heroSizesMobile(true)).toBe('72vh');
   });
 });
